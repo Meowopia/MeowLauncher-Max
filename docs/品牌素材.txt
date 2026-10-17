@@ -1,0 +1,23 @@
+2026-10-13 标识替换
+
+现代版左上角：apps/launcher/ui/assets/arad-wordmark.png
+使用内置 imagegen，以原白色中文笔刷标志为风格参考生成透明英文标识。它是同类笔刷字形的重绘，不是确认了原字体后的字体排版。
+完整提示词：
+Create a transparent PNG wordmark containing ONLY the exact text 'Arad' (capital A, lowercase rad). Match the white energetic dry-brush calligraphic treatment of the supplied Chinese game logo reference: bold angular slanted strokes, strong thick-to-thin contrasts, sharp tapering ends, a few authentic brush-edge breaks, forward momentum, readable Latin lettering. Pure white ink, no black outline, no glow, no colored decoration, no symbols, no subheading, no Chinese text. Wide compact horizontal silhouette about 3:1. Letters fill the canvas with small clear padding. This is a replacement wordmark for the upper-left of a game launcher, not a screenshot or UI mockup. Reference is for brush-stroke character only.
+
+登录卡片齿轮标志：apps/launcher/ui/assets/dnf-emblem.png
+采用带 D&F 字样的透明齿轮标志，不带国际服完整英文名称。
+素材来源：https://www.steamgriddb.com/icon/5604
+原文件：https://cdn2.steamgriddb.com/icon/2f4ccb0f7a84f335affb418aee08a6df.png
+保持原文件颜色、比例和透明通道。
+
+后续用户指定图片覆盖以上 D&F 选择：现代版现在使用 apps/launcher/ui/assets/dfo-logo.png。
+该图为橙金色 Dungeon Fighter Online 文字、黑齿轮和黄色 ONLINE，和用户最新参考图中央标志对应。
+来源：https://store.epicgames.com/en-US/p/dungeon-fighter-online
+原文件：https://cdn2.unrealengine.com/egs-dungeonfighteronline-neopleinc-ic1-400x400-2ff6032bdbe3.png
+透明 PNG 已发送给“官网”对话（01a13403-9f7d-7712-b349-25ab6639e1e8），由其修改官网。
+
+程序图标：现代版由上述 PNG 转换为多尺寸 ICO；复古版提取自用户提供的花枝复古登录器 EXE 的经典 DNF 图标（32×32）。未重绘老图标，也未声称从元数据验证其发行年份。
+两个版本由 tools/build.ps1 分别编译，Windows PE 图标资源和运行时窗口图标均分开设置。
+
+本轮同时包含复古版位置调整：顶部六栏导航、左侧图片／右侧公告、底部左侧服务器选择／中间账号密码／右侧登录按钮。使用花枝 .e 提取的 BMP 转为 PNG，未启用尚未接入的充值／令牌等功能。

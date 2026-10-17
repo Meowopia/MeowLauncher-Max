@@ -1,0 +1,5 @@
+*.exe
+*.zip
+*.pdb
+node_modules/
+target/

@@ -1,0 +1,15 @@
+2026-10-13 源码基准
+服务端 https://gitgud.io/rewio/ServerS4A21
+本地已有提交 1f4a4e80610c767278008cd666588cb9a9629e34，未覆盖本地修改或更新部署。
+客户端补丁 https://gitgud.io/rewio/S4A21ClientPatch
+本次只读拉取 1402707de1a4d52a8d42a2a5fe330f0227a6d015。
+GM 工具 https://gitgud.io/rewio/S4A21GmTool
+本次只读拉取 f69cc3c318206dd609f1397bcacc3ea06f7faa08。
+新参考仓库在 docs/references，下游实现以 A21 为准；S4A12ClientPatch 不再作为本项目适配依据。
+
+已核对：
+ClientPatch README 描述 az.dll → GameGaurd.dll → 插件加载；Cipher 明文透传，与花枝旧端封包处理不可混用。
+GM README / Program.cs：A21 inventory.db、99B ItemCore、独立 Web API；邮件发物品走 MailboxRepository.SendSystemMail，包含审计及幂等。其他直写操作在线时可能被会话状态覆盖，需要明确离线维护条件。
+本次没有编译/部署第三方 GM，没有触碰真实 inventory.db、PVF 或客户端补丁。
+
+当前 OO Gateway/Manager 只完成本地运营配置闭环，不是 S4A21 游戏接入完成，也未与官网内容联动。下一步统一官网只读内容契约和账号票据消费，再对接受控 GM 操作。

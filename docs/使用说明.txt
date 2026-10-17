@@ -1,0 +1,34 @@
+MeowLauncher Max 0.7.1 本地交付包（尚未发布 GitHub Release）
+MeowLauncher Max 为 Meowopia 服务器定制版
+
+Windows 10/11 x64，需要 Microsoft Edge WebView2 Runtime。
+将 MeowLauncher Max.exe 放在自己选择的可写目录运行；客户端网盘包不含启动器。
+1. 在设置中选择完整的 86s4a21 客户端目录（含 DNF.exe）并检查。
+2. 使用 8 位 UID 登录，成功后进入大厅；忘记 UID 时使用已验证邮箱和账号密码找回，成功仅填回 UID，不自动登录或启动。找回关闭即清除邮箱与密码，记住账号只保存 UID。
+3. 在大厅点击开始游戏。登录票据只使用一次，过期或再次启动需要重新登录。
+4. 成功创建游戏进程后自动进入托盘。左键点击图标恢复，右键可退出；退出启动器不会关闭游戏。
+
+记住账号只保存 UID，不保存密码或票据；原目录 data 中保存设置和诊断。
+注册和找回密码通过 arad.meowopia.com 官网完成。
+背景为千海天纯净版，保留场景动效；背景音乐为风一样的勇士，可在设置调整。
+
+程序启动时自动检查更新，设置中可手动检查。
+更新固定通过官网同源代理，严格识别 meowopia-custom、MeowLauncher 和 legacy-online。
+下载完成须通过 SHA256 和 Windows 产品名称校验，失败时不修改现有程序。
+打开新版文件夹后，退出当前启动器，将新版 MeowLauncher Max.exe 替换到原运行目录，保留 data。
+此开发版不会自动替换运行中的 EXE，也不包含 GitHub 私有仓库凭据。
+
+0.5.0 暂不正式发布。客户端安装与更新引擎已完成隔离实测；自动客户端下载联调已暂停，现阶段使用网盘手动下载。
+创建游戏进程不代表已连接或进入选角，实际入场需在游戏内确认。发行件尚无 Authenticode 签名。
+
+开发引擎能力（生产自动下载暂停）：设置中选择安装目录，点击下载 / 更新游戏。首次可安全解压 ZIP，S4A21_CN 外层目录会自动去掉；更新仅下载变化资源。支持暂停及基于 ETag、HTTP Range 的续传。
+资源校验大小及 SHA256，通过后使用同卷暂存和事务日志替换，失败回滚，进程中断后下次更新先恢复。游戏运行时不会安装或更新。
+只删除旧清单管理且未修改的资源；冲突会明确拒绝。已有 INI/CFG/XML/JSON、截图、启动器和私人 data 不覆盖或删除。备份保留在 .oo-client-update，占用额外磁盘空间。
+“手动下载客户端”打开百度网盘：https://pan.baidu.com/s/1Li5Z7lpiULNaT4lbbY1KQw?pwd=khug
+文件名：次元彼端S4A21客户端.rar；提取码：khug。解压后选择含 DNF.exe 的目录，并通过启动器检测。
+启动器与 Script.pvf 独立分发；此启动器 ZIP 不包含客户端或 PVF。
+
+改名兼容：MeowLauncher/MeowManager保留历史应用标识与数据位置，旧data及管理员连接无需迁移或删除。旧OOLauncher/OOManager更新源需保持独立；旧EXE对新PE产品名不兼容，改名首次请手动替换程序并保留原data。新程序固定读取/launcher/meow-update.json，未发布更新清单不影响登录。
+
+下一版图标使用官网完整 favicon 构图，16至256多尺寸ICO，512/1024PNG品牌源；高DPI渲染检查不等于16K物理屏幕实测。
+启动器不检测、不读取、不解析 GameGaurd.ini，也不按该 INI 检查插件 DLL；不创建、不修改、不删除玩家已有的 INI。必需DLL/主程序SHA/PVF存在检查继续执行。

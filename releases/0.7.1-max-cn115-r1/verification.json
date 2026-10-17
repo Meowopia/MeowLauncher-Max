@@ -1,0 +1,60 @@
+{
+  "release": "0.7.1-max-cn115-r1",
+  "sha256": "99ad034e6bef9f86327299b0f60bef23ec8d241a94c58e7a42cc17f7ab7e09d9",
+  "author": "zkonikishi",
+  "artifact": "D:/Server/Arad/Releases/MeowLauncher/0.7.1-max-cn115-r1/MeowLauncher Max.exe",
+  "artifact_bytes": 73840128,
+  "built_at": "2026-10-17T01:53:52+08:00",
+  "source_revision": "workspace source, 2026-10-17 01:5x (repository has no .git; mtime-based)",
+  "change": "server selection card 6 renamed 115TW -> 115CN (apps/launcher/ui/modern.mjs:22)",
+  "checks": {
+    "ui_source_assertions": {
+      "input_value_115cn": true,
+      "card_label_115CN": true,
+      "no_115tw_left_in_workspace": true,
+      "handoff_json_valid": true
+    },
+    "rendered_ui": {
+      "engine": "Microsoft Edge 155.0.4283.60 (headless, file:// page built from modern.mjs + styles.css)",
+      "cards_in_order": ["86S4A12", "86S4A21", "95S5A9", "115US", "115CN", "115KR"],
+      "screenshot": "docs/qa/cn115-server-card-20261017.png"
+    },
+    "tests": {
+      "command": "cargo test -p meow-launcher-core -p meow-launcher --locked",
+      "exit_code": 0,
+      "meow_launcher_main_unittests": {"passed": 19, "failed": 0},
+      "meow_launcher_core_lib": {"passed": 103, "failed": 0, "ignored": 3},
+      "doc_tests": {"passed": 0, "failed": 0},
+      "total_passed": 122,
+      "total_failed": 0,
+      "raw_log": "tests-20261017.log"
+    },
+    "exe_rebuilt_after_ui_edit": true,
+    "binary_control_experiment": {
+      "method": "byte-level diff of two PE files (same length), counting differing bytes and diff runs",
+      "same_source_rebuild": {
+        "pair": "shipped exe (99ad034e) vs fresh rebuild of identical source (ab28d189)",
+        "diff_bytes": 23,
+        "diff_runs": 6,
+        "note": "build noise is tiny (PE header/timestamp region only): offset 256 and 71,367,431"
+      },
+      "pre_edit_vs_shipped": {
+        "pair": "exe built before the rename vs shipped exe",
+        "diff_bytes": 37234104,
+        "diff_runs": 232249,
+        "percent_of_file": 50.4
+      },
+      "conclusion": "the 50.4% difference cannot be build noise, so it comes from the re-embedded UI asset; the UI strings themselves are stored compressed and cannot be grepped from the binary"
+    }
+  },
+  "limits": [
+    "Card stays 未开启/disabled: the rename does not imply 115CN connectivity",
+    "The rendered screenshot is the UI markup + stylesheet rendered in Edge, not a capture of the running EXE window: the server dialog sits behind login (#home-view hidden until authenticated), so it could not be opened in a headless EXE run",
+    "UI content strings are stored compressed inside the EXE, so the rename cannot be read back as plain text from the binary; embedding is evidenced by the app crate recompiling (generate_context! re-reads ../ui at build time) plus the documented binary control experiment",
+    "A rebuild of the identical source produced a different sha256 (ab28d189...) differing in only 23 bytes / 6 runs, so release builds are not byte-reproducible in the strict sense; the shipped file stays 99ad034e...",
+    "No live game / manual acceptance run for this build"
+  ],
+  "noLiveConfigWrite": true,
+  "noPlayerCredentialsCopied": true,
+  "noCurrentProcessStopped": true
+}
