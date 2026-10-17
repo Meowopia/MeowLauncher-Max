@@ -15,8 +15,13 @@
 ```powershell
 git clone https://github.com/zkonikishi/MeowLauncher.git
 cd MeowLauncher
+git apply --binary <path-to-this-repo>\overlays\max-endpoints.patch
 pwsh -File tools\build.ps1 -Edition meowopia-custom -ReleaseName 0.7.1-max-online
 ```
+
+公开仓是脱敏版本（真实端点已替换为 `launcher.invalid` / `203.0.113.10` 占位符）；
+`overlays/max-endpoints.patch` 是“公开仓 HEAD → 脱敏前源码”的反向补丁，用于还原真实端点与测试
+fixture，**绝不可提交到公开仓或以任何形式公开**。公开仓后续若变更，需要重新生成该补丁。
 
 产物：`releases\<ReleaseName>\MeowLauncher Max.exe`（约 70 MB），不提交到本仓库。
 发布时把 EXE 与 `verification.json` 一起上传到本仓 Releases（私有仓库的 Release 资产仅成员可见）。
@@ -35,6 +40,7 @@ docs/             定制版文档
   花枝6系网关与管理器核对.txt 花枝 6 系网关/管理器核对
   S4A21适配基准.txt        86s4a21 客户端适配基准
 releases/<版本>/  已发布版本的 verification.json、测试日志与玩家使用说明（不含 EXE 本体）
+overlays/max-endpoints.patch  公开仓脱敏前的端点还原补丁（私有，勿外传）
 ```
 
 ## 版本记录
