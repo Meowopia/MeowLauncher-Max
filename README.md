@@ -1,4 +1,4 @@
-# MeowLauncher Max（Meowopia 定制版，私有）
+# MeowLauncher Max（定制版，私有）
 
 本仓库只放 **MeowLauncher Max 定制层**：定制版文档、发布验证记录，以及脱敏前源码归档与端点覆盖集。
 启动器本身不再在本仓开发：公开主线已迁到 [`zkonikishi/MeowLauncher`](https://github.com/zkonikishi/MeowLauncher)（26.X 主线，Electron + React，115 版本启动器）。
@@ -63,6 +63,6 @@ releases/<版本>/                   已发布版本的 verification.json、测�
 
 ## 注意
 
-- 本仓库包含 Meowopia 定制端点（`arad.meowopia.com`、115US 香港服务器）与内部设计文档，**保持私有**。
+- 本仓库包含 定制端点（`arad.meowopia.com`、115US 香港服务器）与内部设计文档，**保持私有**。
 - 不要把这些内容同步进公开仓。
 - Max 构建依赖：Rust stable（MSVC）、Node.js ≥ 20（测试）、WebView2 Runtime（运行期）。
