@@ -1,6 +1,11 @@
-*.exe
-*.zip
-!legacy/*.zip
-*.pdb
 node_modules/
 target/
+dist/
+releases/*
+*.log
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key

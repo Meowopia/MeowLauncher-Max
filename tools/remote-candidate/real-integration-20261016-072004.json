@@ -1,0 +1,21 @@
+{
+  "production_access": false,
+  "hk_access": false,
+  "DFO": false,
+  "application_main": false,
+  "host_go_test_process": true,
+  "passed": true,
+  "go_exit": 0,
+  "consumed": 2,
+  "replay_denied": 2,
+  "player_bridges": 2,
+  "actual_http": true,
+  "actual_maria_DAO009": true,
+  "native_select_isolation": true,
+  "bidirectional_synthetic_bytes": true,
+  "fixture_cleanup_verified": true,
+  "host_source_unchanged": true,
+  "host_source_sha256": "e0eb9d8043235873c8ef76845231cab5da8b9816d2ce3039b49b85de27eff144",
+  "log": "D:\\Server\\Arad\\Launcher\\MeowLauncher\\tools\\remote-candidate\\real-integration-20261016-072004.jsonl",
+  "fixture_lock_released": true
+}

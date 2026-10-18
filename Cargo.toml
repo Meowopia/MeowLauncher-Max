@@ -1,0 +1,9 @@
+[workspace]
+members = ["packages/launcher-core", "apps/launcher/src-tauri", "apps/manager/src-tauri"]
+resolver = "2"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+

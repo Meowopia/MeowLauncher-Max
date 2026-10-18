@@ -1,0 +1,28 @@
+{
+  "exchange_origin": "http://127.0.0.1:28100",
+  "client_dir": "D:/Server/Arad/Server/115US/261014/115US/客户端/DFO",
+  "client_sha256": "b8235efe5dbf140ea4c535a026e137c4b34cfaecd7c97c78ed5997c377327c95",
+  "deployment": "local",
+  "host_exe": "D:/Server/Arad/Server/115US/261014/115US/服务端/server/work/dfo-lan/bin/dfolauncher.exe",
+  "upstream": {
+    "host_id": "manual-review-r5",
+    "realm_id": "fixture_a",
+    "port": 28000,
+    "audience": "review.host.r5",
+    "host": "127.0.0.1",
+    "issuer": "review.auth"
+  },
+  "log_dir": "D:/Ai/Codex/logs/launcher-manual-review",
+  "review_only": true,
+  "auth_mode": "account",
+  "bind_port": 7002,
+  "host_sha256": "b76d1b4e8ab0aa921517f2f6e17a71a6000ab2f541f270248803e28443f1cece",
+  "channels": {
+    "profile": "account-review-channels-v1",
+    "game_port_start": 28000,
+    "game_port_count": 51,
+    "directory_port": 28051,
+    "bridge_host": "127.0.0.4",
+    "directory_host": "127.0.0.4"
+  }
+}
