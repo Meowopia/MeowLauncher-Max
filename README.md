@@ -1,68 +1,27 @@
-# MeowLauncher Max（定制版，私有）
+# MeowLauncher Max
 
-本仓库只放 **MeowLauncher Max 定制层**：定制版文档、发布验证记录，以及脱敏前源码归档与端点覆盖集。
-启动器本身不再在本仓开发：公开主线已迁到 [`zkonikishi/MeowLauncher`](https://github.com/zkonikishi/MeowLauncher)（26.X 主线，Electron + React，115 版本启动器）。
+Meowopia 自定义版 Windows 游戏启动器。作者：**zkonikishi**。
 
-| 线路 | 状态 | 源码位置 |
-| --- | --- | --- |
-| **26.X 主线**（Electron + React，26.1.0 Beta） | 开发中 | 公开仓 `zkonikishi/MeowLauncher` |
-| **0.7.x 历史线**（Rust + Tauri，Max 定制版基于此） | 归档，仅维护既有构建 | 本仓 `legacy/meowlauncher-0.7.1-src.zip` |
+官网：https://mrad.meowopia.com
 
-GM 管理工具套件（MeowGM 管理器 / 管理后台 / 网关服务）在独立公开项目
-[`zkonikishi/MeowGM`](https://github.com/zkonikishi/MeowGM)，本仓不再包含 GM 组件。
+## 分支
 
-## 构建 Max 定制版（0.7.x 历史线）
+- `main`：自定义版维护入口及既有定制层资料。
+- `Tauri`：保留自定义版Rust / Tauri实现，含私有定制资料；不用于公开通用发行。
+- `tencent`：官方启动器1.0.0.34提取的121项静态文本参考代码；不是腾讯完整原始工程，不含原生源码、游戏客户端及账号缓存。
 
-前置：Windows 10/11 x64、Rust stable（MSVC 工具链）、Node.js ≥ 20、WebView2 Runtime。
+通用版 **MeowLauncher Beta** 维护于 https://github.com/zkonikishi/MeowLauncher ，该项目也是Beta的官网入口。两版各自的Tauri分支不得混用。
 
-```powershell
-Expand-Archive legacy\meowlauncher-0.7.1-src.zip -DestinationPath .\build-0.7.1
-pwsh -File overlays\apply-overlay.ps1 -Target .\build-0.7.1
-cd build-0.7.1
-pwsh -File tools\build.ps1 -Edition meowopia-custom -ReleaseName 0.7.1-max-online
-```
+## 开发版本
 
-归档源码是脱敏版本（真实端点已替换为 `launcher.invalid` / `203.0.113.10` 占位符）。
-`overlays/upstream-files/` 保存脱敏前的 18 个源文件（真实端点、真实证书 fixture、内部探针示例），
-`overlays/apply-overlay.ps1` 用它们**字节级覆盖**目标目录中的同名文件，不依赖补丁上下文，因此不受
-行尾（CRLF/LF）影响；运行后会做一次 sanity check（`max_production.rs` 必须含真实端点）。
+共同新版目标：**MeowLauncher Max · 26.3-snapshot-1**，尚未发布。
 
-- `overlays/upstream-files/`、`legacy/` 与 `docs/` 属于私有定制层，**绝不可提交到公开仓或以任何形式公开**。
-- 归档源码变更后需重新生成覆盖集：解压归档 → 用脱敏前源码覆盖同名路径（仅 `packages`、`apps/launcher`、`adapters`）
-  → `git diff --name-status` 取实际差异文件，复制到 `overlays/upstream-files/` 对应相对路径。
-- 生成 Max 发行包前，可把本仓 `docs/使用说明.txt` 复制到源码目录的 `docs/` 下
-  （`tools/build.ps1` 的定制版分支会尝试复制该说明；缺失时跳过）。
+版本顺序：`26.3-snapshot-1` → `26.3-pre-1` → `26.3-rc-1` → `26.3`，正式补丁如`26.3.1`。产品后缀与阶段分开，历史版本记录不改写。
 
-产物：`releases\<ReleaseName>\MeowLauncher Max.exe`（约 70 MB），不提交到本仓库。
-发布时把 EXE 与 `verification.json` 一起上传到本仓 Releases（私有仓库的 Release 资产仅成员可见）。
+## 保留与构建
 
-## 目录
+Tauri源码及本地完整备份须保留，不得因新框架开发删除。本仓库既有`legacy/`源码归档、`overlays/`定制层和`releases/`历史资料保留。历史overlay必须应用到其匹配的通用版快照；不可直接套用Electron主线。Tauri分支源码导入不包含依赖缓存、编译产物、运行数据库和私钥，大资源以本地完整备份为准。
 
-```
-legacy/meowlauncher-0.7.1-src.zip  0.7.x（Rust + Tauri）脱敏源码归档（195 文件）
-overlays/upstream-files/           脱敏前源码覆盖集（真实端点/证书 fixture/探针示例；私有，勿外传）
-overlays/apply-overlay.ps1         把覆盖集应用到归档解压目录的脚本（-Target / -DryRun）
-docs/                              定制版文档
-  使用说明.txt             玩家使用说明（Max 定制版）
-  品牌素材.txt             图标与品牌素材来源
-  115CN环回桥.txt          115CN 环回桥方案（--cn115-bridge）
-  多开实例合同候选.txt      同机多开实例合同
-  通用多人预览启动候选.txt   通用多人预览启动候选
-  通用版账号扩展设计.txt     账号体系扩展设计（历史设计稿）
-  花枝6系网关与管理器核对.txt 花枝 6 系网关/管理器核对
-  cn115-bridge.example.json 环回桥配置示例
-releases/<版本>/                   已发布版本的 verification.json、测试日志与玩家使用说明（不含 EXE 本体）
-```
+Beta/Max新框架共用工作尚未完成；官方原生组件ABI、依赖及115US兼容性仍待核验。静态参考不代表已完成运行兼容或再分发授权，多开保持暂停，不自动部署生产。
 
-## 版本记录
-
-| 版本 | 日期 | 说明 |
-| --- | --- | --- |
-| 0.7.1-max-online-r9 | 2026-10-16 | 线上 115US 通道定制构建 |
-| 0.7.1-max-cn115-r1 | 2026-10-17 | 115CN 环回桥定制构建 |
-
-## 注意
-
-- 本仓库包含 定制端点（`arad.meowopia.com`、115US 香港服务器）与内部设计文档，**保持私有**。
-- 不要把这些内容同步进公开仓。
-- Max 构建依赖：Rust stable（MSVC）、Node.js ≥ 20（测试）、WebView2 Runtime（运行期）。
+腾讯相关代码、游戏素材和商标归原权利人；所有解释权归腾讯。此备注不代表官方授权。不得上传玩家账号数据或认证私钥。
