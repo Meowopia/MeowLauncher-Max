@@ -1,0 +1,39 @@
+.configIcon__09gNL {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.configIcon__09gNL.isSuccess__uz1ea {
+  background-image: url(./icon-modal-success-DX9ygjBz.png);
+}
+.configIcon__09gNL.isInfo__DVRRu {
+  background-image: url(./icon-modal-warning-mUMSARtG.png);
+}
+.configIcon__09gNL.isWarning__Rv6pI {
+  background-image: url(./icon-modal-warning-mUMSARtG.png);
+}
+.configIcon__09gNL.isError__FhCsP {
+  background-image: url(./icon-modal-warning-mUMSARtG.png);
+}
+.configIcon__09gNL.isDelete__CjjlL {
+  background-image: url(./icon-modal-warning-mUMSARtG.png);
+}
+.confirmContent__95RdN {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  word-break: break-all;
+  white-space: pre-wrap;
+  margin: auto;
+}
+.confirmContent__95RdN * {
+  font-family: LIGHT;
+  font-weight: 400;
+}

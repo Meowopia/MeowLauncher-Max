@@ -1,0 +1,195 @@
+@keyframes modalZoomIn__Qm065 {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes modalContentZoomIn__JJU0Q {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.gameMigration__k6QFK .ant-modal-body {
+  padding: 0 28px;
+}
+.diskItem__M5cGj {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  width: 100%;
+  height: 70px;
+  padding: 16px 22px;
+}
+.diskItem__M5cGj.isTitle__Q5qID {
+  background: transparent;
+  backdrop-filter: unset;
+  padding: 12px;
+}
+.diskItem__M5cGj.isDisabled__ZLYsC {
+  cursor: default;
+}
+.diskItem__M5cGj.isDisabled__ZLYsC .iconDisk__8Lob-,
+.diskItem__M5cGj.isDisabled__ZLYsC .diskInfo__miURa {
+  opacity: 0.5;
+}
+.iconDisk__8Lob- {
+  width: 36px;
+  height: 36px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.iconDisk__8Lob-.isSSD__KJCKM {
+  background-image: url(./icon-disk-ssd-DO-NXs6A.png);
+  background-size: contain;
+}
+.iconDisk__8Lob-.isHDD__mP-ON {
+  background-image: url(./icon-disk-hdd-DD6brO6i.png);
+  background-size: contain;
+}
+.iconDisk__8Lob-.isOther__A3Sp0 {
+  background-image: url(./icon-disk-other-DMSyMXO9.png);
+  background-size: contain;
+}
+.diskInfo__miURa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.diskName__eZL58 {
+  font-size: 18px;
+  line-height: 1;
+  color: #fff;
+}
+.diskInfoText__7QZVk {
+  font-size: 15px;
+  line-height: 1;
+  color: #fff9;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: LIGHT;
+}
+.infoTitle__-eW9I {
+  font-size: 15px;
+  line-height: normal;
+}
+.infoTitle__-eW9I.isError__sW1g4 {
+  color: #b7323e;
+}
+.selectWapper__P-5hT .selectBox__t--1v {
+  width: 100%;
+  height: unset;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff0f;
+}
+.selectWapper__P-5hT .selectBox__t--1v.ant-select-open .ant-select-selector {
+  border-color: #ffffff1a !important;
+  box-shadow: none !important;
+}
+.selectWapper__P-5hT .selectBox__t--1v.ant-select-open .ant-select-arrow img {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+.selectWapper__P-5hT .selectBox__t--1v.ant-select-focused .ant-select-selector {
+  border-color: #ffffff1a !important;
+  box-shadow: none !important;
+}
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selector {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: unset !important;
+  border-radius: 8px;
+  background: #ffffff0f;
+  height: 70px;
+}
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selector:hover,
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selector:focus,
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selector:active,
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selector:focus-within {
+  border-color: #ffffff1a !important;
+  box-shadow: none !important;
+}
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-selection-item {
+  padding-inline-end: 0;
+  padding-inline-start: 0;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  color: #ffffffb3;
+}
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-arrow {
+  inset-inline-end: 18px;
+}
+.selectWapper__P-5hT .selectBox__t--1v .ant-select-arrow img {
+  transition: transform 0.3s ease;
+}
+.selectWapper__P-5hT .diskLoadingImg__xwg8I {
+  width: 30px;
+  height: 30px;
+}
+.selectWapper__P-5hT .refreshing__hwRMq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  width: 100%;
+  border-radius: 6px;
+  background: #ffffff0d;
+}
+.selectWapper__P-5hT .refreshing__hwRMq img {
+  width: 40px;
+  height: 40px;
+}
+.selectDropdown__vu6G- {
+  border-radius: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  background: #292d30;
+  padding: 8px;
+}
+.selectDropdown__vu6G-::-webkit-scrollbar-button {
+  display: none;
+}
+.selectDropdown__vu6G- .ant-select-item {
+  padding: 0;
+  border-radius: 8px;
+}
+.selectDropdown__vu6G- .ant-select-item:not(.ant-select-item-option-disabled).ant-select-item-option-selected {
+  background: #ffffff14;
+}
+.selectDropdown__vu6G-
+  .ant-select-item:not(.ant-select-item-option-disabled).ant-select-item-option-selected
+  .diskName__eZL58,
+.selectDropdown__vu6G-
+  .ant-select-item:not(.ant-select-item-option-disabled).ant-select-item-option-selected
+  .diskInfoText__7QZVk {
+  color: #fff;
+}
+.selectDropdown__vu6G-
+  .ant-select-item:not(.ant-select-item-option-disabled):not(.ant-select-item-option-disabled):not(
+    .ant-select-item-option-selected
+  ):hover {
+  background: #ffffff0a;
+}
+.selectDropdown__vu6G- .rc-virtual-list-scrollbar {
+  display: none;
+}
+.isSelectSameDisk__WBYzv .ant-modal-footer > div > .ant-space-item:nth-child(1) > div {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -1,6 +1,0 @@
-*.exe
-*.zip
-!legacy/*.zip
-*.pdb
-node_modules/
-target/

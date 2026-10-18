@@ -1,0 +1,46 @@
+.buttonLogin__cmLUO {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.buttonLogin__cmLUO:not(.isDisabled__Mc1l4) {
+  cursor: pointer;
+}
+.buttonLogin__cmLUO.isPrimary__Enf5Q {
+  width: 368px;
+  height: 72px;
+  font-size: 22px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ed383f;
+}
+.buttonLogin__cmLUO.isPrimary__Enf5Q .buttonText__IVNN8 {
+  font-family: Medium;
+  color: #000;
+  margin-bottom: -1px;
+}
+.buttonLogin__cmLUO.isPrimary__Enf5Q:hover {
+  background: #f34c55;
+}
+.buttonLogin__cmLUO.isSecondary__l4Unm {
+  width: 168px;
+  height: 46px;
+  font-size: 18px;
+  border-radius: 99px;
+  border: 1px solid #fff;
+  background: #fffc;
+}
+.buttonLogin__cmLUO.isSecondary__l4Unm .buttonText__IVNN8 {
+  font-family: Medium;
+  color: #000;
+  margin-bottom: -1px;
+}
+.buttonLogin__cmLUO.isSecondary__l4Unm:hover {
+  background: #fff;
+}
+.buttonLogin__cmLUO.isDisabled__Mc1l4 {
+  opacity: 0.2;
+}
+.buttonLogin__cmLUO.isBlock__tT7ee {
+  width: 100% !important;
+}

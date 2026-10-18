@@ -1,0 +1,22 @@
+{
+  "mainBundle": "index-BgZHqsXn.js",
+  "mainBundleBytes": 5381970,
+  "preloadBytes": 45881,
+  "preloadInvoke": 237,
+  "preloadSend": 10,
+  "preloadOn": 5,
+  "mainHandle": 230,
+  "mainOn": 14,
+  "classes": 242,
+  "rendererTotal": 106,
+  "rendererHtml": [
+    "dist/main/renderer/common.html",
+    "dist/main/renderer/index.html"
+  ],
+  "usesFileProtocol": true,
+  "usesWebContentsView": true,
+  "usesBrowserWindow": true,
+  "contextIsolationTrue": true,
+  "hasBetterSqlite": true,
+  "websocket": true
+}

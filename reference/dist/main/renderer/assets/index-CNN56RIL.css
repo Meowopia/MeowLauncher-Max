@@ -1,0 +1,103 @@
+.bindAccountModal__DGS1x {
+  left: 0 !important;
+}
+.bindAccountModal__DGS1x .contentWrapper {
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffffb3;
+  height: 100%;
+  width: 100%;
+  padding-top: 20px;
+}
+.bindAccountModal__DGS1x .input {
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff0f;
+}
+.bindAccountModal__DGS1x .input ::-moz-placeholder {
+  color: #fff6;
+  font-family: Tahoma;
+}
+.bindAccountModal__DGS1x .input ::placeholder {
+  color: #fff6;
+  font-family: Tahoma;
+}
+.bindAccountModal__DGS1x .input input {
+  color: #fff6 !important;
+}
+.bindAccountModal__DGS1x .warning-tips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bindAccountModal__DGS1x .warning {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.bindAccountModal__DGS1x .tab-item {
+  display: inline-block;
+  text-align: center;
+  font-size: 14px;
+  width: 108px;
+  line-height: 26px;
+  color: #c1bfc0;
+  cursor: pointer;
+}
+.bindAccountModal__DGS1x .tab-item.tab-item-active {
+  color: #fff;
+  border-bottom: 1px solid #ff4c4c;
+}
+.bindAccountModal__DGS1x .platIcon__9WiKt {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+.bindAccountModal__DGS1x .platIcon__9WiKt.platIconQQ__0nhtV {
+  background: url(./login-icon-qq-default-C_6SXjn_.png) no-repeat center center;
+  background-size: contain;
+}
+.bindAccountModal__DGS1x .platIcon__9WiKt.platIconQQ__0nhtV.isActive__TgO6a {
+  background: url(./login-icon-qq-active-BgGQHP68.png) no-repeat center center;
+  background-size: contain;
+}
+.bindAccountModal__DGS1x .platIcon__9WiKt.platIconWeChat__X8Y5x {
+  background: url(./login-icon-wechat-default-Dm3xC5i5.png) no-repeat center center;
+  background-size: contain;
+}
+.bindAccountModal__DGS1x .platIcon__9WiKt.platIconWeChat__X8Y5x.isActive__TgO6a {
+  background: url(./login-icon-wechat-active-DS94ztCV.png) no-repeat center center;
+  background-size: contain;
+}
+.loadingBox__KvBIP {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 152px;
+  position: absolute;
+  z-index: 1;
+}
+.loadingBox__KvBIP .login-loading-icon {
+  width: 68px;
+  height: 68px;
+  background: url(./unpack/global-loading-animate-CTm8zqWP.png) no-repeat center center;
+  background-size: contain;
+}
+.iconTips__pnat8 {
+  display: inline-block;
+  width: 21px;
+  height: 21px;
+  background: url(./icon-tip-DmswXY6N.png) no-repeat center center;
+  background-size: 100% 100%;
+}
+.tips__LoiSl {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 4px;
+}

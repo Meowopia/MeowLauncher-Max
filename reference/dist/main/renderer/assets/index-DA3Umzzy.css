@@ -1,0 +1,131 @@
+.notify__Wlv2N {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-height: 160px;
+  padding: 24px 16px 16px 17px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #131315e6;
+  backdrop-filter: blur(16px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: max-height 0.3s ease;
+}
+.notify__Wlv2N::-webkit-scrollbar {
+  width: 4px;
+}
+.notify__Wlv2N::-webkit-scrollbar-track {
+  background: transparent;
+}
+.notify__Wlv2N::-webkit-scrollbar-thumb {
+  background: #fff3;
+  border-radius: 2px;
+}
+.notify__Wlv2N.expanded__X9lbi {
+  max-height: 100vh;
+  transition: max-height 0.3s ease;
+}
+.notifyWithImage__8Rh4l {
+  max-height: 100vh;
+}
+.contentWrapper__uhDOH {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.iconGame__p6MFp {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  background: url(./icon-game-CV88KfYI.ico) no-repeat center;
+  background-size: contain;
+}
+.textContent__Cz-jK {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding-right: 34px;
+}
+.title__f4rl0 {
+  font-size: 20px;
+  line-height: 1em;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.message__rIvo5 {
+  font-size: 14px;
+  line-height: 1.714em;
+  color: #ffffffb3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  white-space: pre-line;
+  padding-right: 6px;
+  max-height: 48px;
+  transition: max-height 0.4s ease;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-overflow: ellipsis;
+}
+.messageClamped__pZjCI {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-overflow: ellipsis;
+}
+.messageWithImage__s6SL3 {
+  max-height: 24px;
+}
+.messageWithImage__s6SL3.messageClamped__pZjCI {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+.messageExpanded__Qe1zr {
+  max-height: 94px;
+  overflow-y: auto;
+}
+.imageWrapper__bfxEh {
+  width: 100%;
+  margin-top: 10px;
+}
+.image__ZkE0b {
+  width: 100%;
+  height: 189px;
+  display: block;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.actionWrapper__EYNOU {
+  margin-top: 2px;
+}
+.actionButton__Sn3Fk {
+  font-size: 20px;
+  line-height: 1.2em;
+  color: #ed383f;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.closeButton__4bK91 {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  opacity: 0.7;
+  background: url(./icon-modal-close-hover-OaVfPfMh.png) no-repeat center;
+  background-size: contain;
+  cursor: pointer;
+}
+.closeButton__4bK91:hover {
+  opacity: 1;
+  background: url(./top-control-bar-close-icon-hover-C9iwHnnv.png) no-repeat center;
+  background-size: contain;
+}

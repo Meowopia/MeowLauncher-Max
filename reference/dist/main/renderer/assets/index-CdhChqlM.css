@@ -1,0 +1,109 @@
+.tabTitle__z2jUc {
+  position: relative;
+  font-family: NORMAL;
+}
+.tabTitle__z2jUc.hasUpdate__P658r:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 4px;
+  height: 4px;
+  background-color: #e2163b;
+  border-radius: 50%;
+}
+.modalTab__oSwlu {
+  width: 100%;
+  height: 100%;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.modalTab__oSwlu.hasHolderOverflowHidden__EUH4e .ant-tabs-content-holder,
+.modalTab__oSwlu.hasHolderOverflowHidden__EUH4e .ant-tabs-content,
+.modalTab__oSwlu.hasHolderOverflowHidden__EUH4e .ant-tabs-tabpane {
+  height: 100%;
+  overflow: hidden !important;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tabpane {
+  height: 100%;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-nav-list {
+  position: relative;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-nav-list:after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(0deg, #ed383f00, #ed383f 20.67% 54.99%, #ed383f 90.36%, #ed383f00);
+  opacity: 0.3;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-content {
+  color: #fcfcfc;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  margin: 0 1px 0 0 !important;
+  font-size: 18px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tab.ant-tabs-tab-active {
+  background: linear-gradient(90deg, #ed383f00, #ed383f14 32%, #ed383f33);
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #ed383f;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tab.ant-tabs-tab-active:after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 16px;
+  width: 3px;
+  height: 24px;
+  border-radius: 8px 0 0 8px;
+  background: #ff4c4c;
+  box-shadow: -1px 0 6px #f22e2499;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-tab-btn:active {
+  color: #fff;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-ink-bar {
+  display: none;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-nav {
+  width: 168px;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-content-holder {
+  border-left: none;
+  overflow: auto;
+}
+.modalTab__oSwlu.ant-tabs .ant-tabs-content-holder .ant-tabs-tabpane {
+  outline: none;
+  padding-top: 16px;
+  padding-bottom: 24px;
+  padding-left: 40px;
+}
+.modalTabContent__2sLwU {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+.modalTabMainContent__m3MyB {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 16px;
+  padding-right: 40px;
+  font-family: NORMAL;
+  scrollbar-gutter: stable;
+}

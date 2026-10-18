@@ -1,0 +1,134 @@
+{
+  "total": 106,
+  "byExt": {
+    ".js": 76,
+    ".css": 28,
+    ".html": 2
+  },
+  "html": [
+    "dist/main/renderer/common.html",
+    "dist/main/renderer/index.html"
+  ],
+  "largest": [
+    {
+      "f": "dist/main/renderer/assets/index-8UkLaQH4.js",
+      "size": 4300608
+    },
+    {
+      "f": "dist/main/renderer/assets/dnf-highlight-upload-5foQphwE.js",
+      "size": 1181935
+    },
+    {
+      "f": "dist/main/renderer/assets/tailwind-DQtP6n5j.js",
+      "size": 1042574
+    },
+    {
+      "f": "dist/main/renderer/assets/index-kfNzPbLj.js",
+      "size": 555614
+    },
+    {
+      "f": "dist/main/renderer/assets/index-UfOIYXJv.js",
+      "size": 474899
+    },
+    {
+      "f": "dist/main/renderer/assets/index-BbZvsS9U.js",
+      "size": 204997
+    },
+    {
+      "f": "dist/main/renderer/assets/index-BH_x3CYZ.js",
+      "size": 162444
+    },
+    {
+      "f": "dist/main/renderer/assets/index-CpGumliM.js",
+      "size": 162090
+    },
+    {
+      "f": "dist/main/renderer/assets/lodash-CCyj-dLb.js",
+      "size": 140614
+    },
+    {
+      "f": "dist/main/renderer/assets/index-Dhc20IIH.js",
+      "size": 136958
+    },
+    {
+      "f": "dist/main/renderer/assets/aiseesrv-Dupj8Cka.js",
+      "size": 109582
+    },
+    {
+      "f": "dist/main/renderer/assets/index-Dr7TFaGR.js",
+      "size": 103896
+    },
+    {
+      "f": "dist/main/renderer/assets/index-sfv3_ks8.css",
+      "size": 87530
+    },
+    {
+      "f": "dist/main/renderer/assets/basesrv-74goQQzz.js",
+      "size": 75375
+    },
+    {
+      "f": "dist/main/renderer/assets/mitt-Jadc1If9.js",
+      "size": 70474
+    },
+    {
+      "f": "dist/main/renderer/assets/index-DjC31G_n.js",
+      "size": 66994
+    },
+    {
+      "f": "dist/main/renderer/assets/index-7zMq70QV.js",
+      "size": 60687
+    },
+    {
+      "f": "dist/main/renderer/assets/common-BYtd7ZDO.js",
+      "size": 52223
+    },
+    {
+      "f": "dist/main/renderer/assets/thin-client-service-DuF0pnVc.js",
+      "size": 47389
+    },
+    {
+      "f": "dist/main/renderer/assets/index-7SFCfQgu.js",
+      "size": 46347
+    },
+    {
+      "f": "dist/main/renderer/assets/Input-B9KWeLR4.js",
+      "size": 42989
+    },
+    {
+      "f": "dist/main/renderer/assets/index-C7Z26VPw.js",
+      "size": 42088
+    },
+    {
+      "f": "dist/main/renderer/assets/index-CZjb8gYL.js",
+      "size": 40262
+    },
+    {
+      "f": "dist/main/renderer/assets/index-DCsecjs9.css",
+      "size": 36024
+    },
+    {
+      "f": "dist/main/renderer/assets/index-CzrgshKH.js",
+      "size": 34722
+    },
+    {
+      "f": "dist/main/renderer/assets/tailwind-g2nTid1M.css",
+      "size": 31634
+    },
+    {
+      "f": "dist/main/renderer/assets/progress-0EHr7VZK.js",
+      "size": 25204
+    },
+    {
+      "f": "dist/main/renderer/assets/launcher-JywuURNC.js",
+      "size": 24840
+    },
+    {
+      "f": "dist/main/renderer/assets/tips-kMAwcMAe.js",
+      "size": 22550
+    },
+    {
+      "f": "dist/main/renderer/assets/index-WCnLFWUe.js",
+      "size": 21531
+    }
+  ]
+}

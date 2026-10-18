@@ -1,0 +1,44 @@
+{
+  "name": "DNF",
+  "productName": "client",
+  "companyName": "Tencent",
+  "version": "1.0.0",
+  "main": "dist/main/index.js",
+  "license": "MIT",
+  "protocol": "x-gcloudlauncher-client",
+  "private": true,
+  "engines": {
+    "node": "20.18.0"
+  },
+  "debug": {
+    "env": {
+      "VITE_DEV_SERVER_URL": "http://127.0.0.1:7777"
+    }
+  },
+  "type": "module",
+  "prettier": "@tencent/prettier-config",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "better-sqlite3",
+      "koffi"
+    ]
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx,ts,tsx}": [
+      "pnpm lint:fix",
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "bufferutil": "^4.0.9",
+    "cos-nodejs-sdk-v5": "^3.0.0",
+    "koffi": "^2.11.0",
+    "moment": "^2.30.1",
+    "proper-lockfile": "^4.1.2",
+    "registry-js": "^1.16.1",
+    "utf-8-validate": "^6.0.5"
+  },
+  "bundleID": "com.tencent.oneup.DNF"
+}

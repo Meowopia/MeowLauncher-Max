@@ -1,0 +1,22 @@
+.commonList__2Zjki {
+  padding: 0 24px;
+  background: #ffffff0d;
+  border-radius: 12px;
+}
+.commonList__2Zjki li {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  font-size: 16px;
+}
+.commonList__2Zjki li.isLinkItem__1LzEL {
+  color: #d7c493;
+  cursor: pointer;
+}
+.commonList__2Zjki li.isLinkItem__1LzEL:hover {
+  color: #b8894b;
+}
+.commonList__2Zjki li + li {
+  border-top: 1px solid rgba(124, 107, 104, 0.3);
+}

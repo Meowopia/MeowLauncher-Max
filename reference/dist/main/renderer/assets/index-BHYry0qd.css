@@ -1,0 +1,16 @@
+.qrCodeWrapper__v7X01 {
+  width: 114px;
+  height: 114px;
+  position: relative;
+}
+.expired__cGJlv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: #0009;
+  color: #fff;
+  font-size: 12px;
+  box-sizing: border-box;
+}

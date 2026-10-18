@@ -1,0 +1,162 @@
+.switchCustom__y1V6C {
+  display: inline-flex;
+  align-items: center;
+  width: 60px;
+  height: 24px;
+}
+.switchCustom__y1V6C.ant-switch {
+  border-radius: 80px;
+  background: #ffffff26;
+}
+.switchCustom__y1V6C.ant-switch-checked {
+  background: #ed383f;
+}
+.switchCustom__y1V6C.ant-switch-checked:hover {
+  background: #ed383f !important;
+}
+.switchCustom__y1V6C.ant-switch-checked .ant-switch-inner {
+  border: 1.5px solid #2b1e09;
+  border: none;
+}
+.switchCustom__y1V6C.ant-switch-checked .ant-switch-handle {
+  inset-inline-start: calc(100% - 21px);
+}
+.switchCustom__y1V6C .ant-switch-handle {
+  width: 19px;
+  height: 19px;
+  top: 2px;
+  inset-inline-start: 1px;
+}
+.switchCustom__y1V6C .ant-switch-handle:before {
+  background: #fff;
+  border-radius: 999px;
+  inset-inline-end: 0 !important;
+  inset-inline-start: 0 !important;
+}
+.switchCustom__y1V6C .ant-switch-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.switchCustom__y1V6C .ant-switch-inner .ant-switch-inner-checked {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  line-height: 1;
+}
+.switchCustom__y1V6C .ant-switch-inner .ant-switch-inner-unchecked {
+  color: #a7a1ab;
+  margin-top: 0;
+}
+.switchCustom__y1V6C.ant-switch-checked .ant-switch-inner .ant-switch-inner-checked {
+  display: flex;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+}
+.switchCustom__y1V6C.ant-switch-checked .ant-switch-inner .ant-switch-inner-unchecked {
+  display: none;
+}
+.switchCustom__y1V6C:not(.ant-switch-checked) .ant-switch-inner .ant-switch-inner-checked {
+  display: none;
+}
+.switchCustom__y1V6C:not(.ant-switch-checked) .ant-switch-inner .ant-switch-inner-unchecked {
+  display: flex;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 0 !important;
+}
+.radioTick__SQkm8 {
+  display: inline-flex;
+  align-items: center;
+  width: 165px;
+  height: 64px;
+  padding: 16px;
+  border: 1px solid #cacaca;
+}
+.radioTick__SQkm8.ant-radio-wrapper-checked {
+  border-color: #f4c002;
+  position: relative;
+}
+.radioTick__SQkm8.ant-radio-wrapper-checked:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 40px solid #f4c002;
+  border-right: 0px solid #f4c002;
+  border-left: 40px solid transparent;
+}
+.radioTick__SQkm8.ant-radio-wrapper-checked:after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 16px;
+  height: 11px;
+  border-bottom: 4px solid #fff;
+  border-left: 4px solid #fff;
+  transform: rotate(-45deg);
+}
+.radioTick__SQkm8 .ant-radio-label {
+  padding-inline-start: 0 !important;
+  padding-inline-end: 0 !important;
+}
+.radioTick__SQkm8 .ant-radio-inner {
+  display: none;
+}
+.radioCustom__Gc1BW {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  color: #fff;
+}
+.radioCustom__Gc1BW.ant-radio-wrapper-checked {
+  color: #fff;
+}
+.radioCustom__Gc1BW.ant-radio-wrapper-disabled {
+  opacity: 0.4;
+}
+.radioCustom__Gc1BW:not(.ant-radio-wrapper-disabled):hover
+  .ant-radio-checked:not(.ant-radio-disabled)
+  .ant-radio-inner {
+  background-color: transparent;
+}
+.radioCustom__Gc1BW .ant-radio + * {
+  padding-inline-end: 0 !important;
+}
+.radioCustom__Gc1BW .ant-radio.ant-radio-checked .ant-radio-inner {
+  background: url(./icon-radio-checked-tt0tAGuQ.png);
+  background-size: 100% 100%;
+}
+.radioCustom__Gc1BW .ant-radio .ant-radio-inner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: url(./icon-radio-CkUYZSWP.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+.radioCustom__Gc1BW .ant-radio .ant-radio-inner:after {
+  display: none;
+}
+.radioGroupCustom__p8kfj {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.radioGroupCustom__p8kfj .ant-radio-wrapper {
+  margin-right: 0;
+}
+.labelDisabled__V5ExD {
+  display: inline-flex;
+}
+.labelDisabled__V5ExD .ant-radio-wrapper {
+  cursor: default;
+}
+.labelDisabled__V5ExD .ant-radio {
+  cursor: pointer;
+}

@@ -1,0 +1,91 @@
+.checkboxCustom__wBg9- {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+.checkboxCustom__wBg9-:not(.ant-checkbox-wrapper-disabled):hover
+  .ant-checkbox-checked:not(.ant-checkbox-disabled)
+  .ant-checkbox-inner {
+  background-color: transparent;
+}
+.checkboxCustom__wBg9-.isPrimary__cnbfO .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
+  background: url(./global-checkbox-primary-checked-CD9rxkbH.png);
+  background-size: 100% 100%;
+}
+.checkboxCustom__wBg9-.isPrimary__cnbfO .ant-checkbox .ant-checkbox-inner {
+  width: 22px;
+  height: 22px;
+  background: url(./global-checkbox-primary-DH3LlQQ8.png);
+  background-size: 100% 100%;
+}
+.checkboxCustom__wBg9-.isPrimary__cnbfO .ant-checkbox .ant-checkbox-inner:after {
+  display: none;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq {
+  font-size: 14px;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq:hover .ant-checkbox .ant-checkbox-inner {
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  background: none;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq .ant-checkbox {
+  background-color: #0000004d !important;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
+  background-image: url(./icon-checkbox-checked-BMJcOO2L.png);
+  background-size: 12px 10px;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq .ant-checkbox .ant-checkbox-inner {
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  transition: unset;
+  border-radius: 2px;
+}
+.checkboxCustom__wBg9-.isSecondary__MhGKq .ant-checkbox .ant-checkbox-inner:after {
+  display: none;
+}
+.checkboxCustom__wBg9-.isSmall__-VetI {
+  font-size: 12px;
+}
+.checkboxCustom__wBg9-.isSmall__-VetI .ant-checkbox .ant-checkbox-inner {
+  width: 12px;
+  height: 12px;
+}
+.checkboxCustom__wBg9-.isMiddle__e9jTj {
+  font-size: 14px;
+}
+.checkboxCustom__wBg9-.isMiddle__e9jTj .ant-checkbox .ant-checkbox-inner {
+  width: 16px;
+  height: 16px;
+}
+.checkboxCustom__wBg9- .ant-checkbox + span {
+  padding-inline-end: 0 !important;
+}
+.checkboxCustom__wBg9- .ant-checkbox.ant-checkbox-checked .ant-checkbox-inner {
+  background: url(./global-checkbox-default-checked-Bgf3TYrD.png);
+  background-size: 100% 100%;
+}
+.checkboxCustom__wBg9- .ant-checkbox .ant-checkbox-inner {
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  border: none;
+  background: none;
+}
+.checkboxCustom__wBg9- .ant-checkbox .ant-checkbox-inner:after {
+  display: none;
+}
+.labelDisabled__F02dv {
+  display: inline-flex;
+}
+.labelDisabled__F02dv .ant-checkbox-wrapper {
+  cursor: default;
+}
+.labelDisabled__F02dv .ant-checkbox {
+  cursor: pointer;
+}
