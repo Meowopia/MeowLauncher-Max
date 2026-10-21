@@ -20,12 +20,15 @@ mod generic_app;
 mod generic_review;
 mod client_host_bundle;
 mod window_shape;
+mod exit_event;
 mod game_window;
 mod client_exit;
+mod official_ui;
 
 struct AppState {
     data: PathBuf,
     updater: meow_launcher_core::update::Updater,
+    max_updater: meow_launcher_core::max_update::Updater,
     client_updates:meow_launcher_core::distribution::Engine,
     game_operation:tokio::sync::Mutex<()>,
     settings_lock: Mutex<()>,
@@ -62,10 +65,12 @@ fn cli_account()->Result<AccountClient> {
 }
 #[tauri::command]
 fn window_action(window: tauri::WebviewWindow, action: String) -> Result<()> {
+    if action=="quit" {window.app_handle().exit(0);return Ok(());}
     let outcome = match action.as_str() {
         "minimize" => window.minimize(),
         "restore" => window.show().and_then(|_|window.unminimize()).and_then(|_|window.set_focus()),
         "close" => window.close(),
+        "maximize" => if window.is_maximized().unwrap_or(false){window.unmaximize()}else{window.maximize()},
         _ => return Err(error("invalid_action", "不支持的窗口操作。")),
     };
     outcome.map_err(|_| error("window_failed", "窗口操作未完成。"))
@@ -107,7 +112,7 @@ fn bootstrap(state: State<AppState>) -> Bootstrap {
         product: meow_launcher_core::edition::display_name(),
         edition: meow_launcher_core::update::EDITION,
         release_notes: meow_launcher_core::update::NOTES,
-        product_marker: meow_launcher_core::update::Program::Launcher.marker(),
+        product_marker: if meow_launcher_core::edition::is_custom(){meow_launcher_core::max_update::BUILD_MARKER}else{meow_launcher_core::update::Program::Launcher.marker()},
         brand: state.brand.clone(),
         account_mode: if state.platform.is_some(){"platform-login-id-v1"}else if state.account.is_legacy(){"legacy-online"}else{"platform-v1"},
         native_target_ready: state.native_target.try_lock().ok().is_some_and(|v|v.is_some()),
@@ -149,16 +154,16 @@ async fn save_game_window_preferences(state:State<'_,AppState>,preference:game_w
     game_window::save(&state.data,preference)
 }
 #[tauri::command]
-async fn choose_directory() -> Result<Option<String>> {
+async fn choose_directory(state: State<'_, AppState>) -> Result<Option<String>> {
     let path = rfd::AsyncFileDialog::new()
-        .set_title("选择包含 DNF.exe 的客户端目录")
+        .set_title(if state.platform.is_some() { "选择包含 DFO.exe 的 115US 客户端目录" } else { "选择包含 DNF.exe 的客户端目录" })
         .pick_folder()
         .await;
     Ok(path.map(|p| p.path().display().to_string()))
 }
 #[tauri::command]
 async fn inspect_client(state: State<'_, AppState>, directory: String) -> Result<client::ClientReport> {
-    if state.platform.is_some(){return tauri::async_runtime::spawn_blocking(move||{let root=std::path::Path::new(&directory);let exe=root.join("DFO.exe");let ready=exe.is_file()&&!exe.is_symlink()&&client::sha256_file(&exe).is_ok_and(|sha|sha=="b8235efe5dbf140ea4c535a026e137c4b34cfaecd7c97c78ed5997c377327c95");Ok(client::ClientReport{directory,ready,items:vec![client::CheckItem{name:"115US 客户端".into(),ok:ready,detail:if ready{"主程序版本匹配"}else{"请选择匹配版本的 DFO.exe 所在目录"}.into()}],note:"已检查主程序版本，游戏运行结果以实际启动为准。",warnings:vec![]})}).await.map_err(|_|error("inspection_failed","检查任务失败。"))?;}
+    if state.platform.is_some(){return tauri::async_runtime::spawn_blocking(move||{let root=std::path::Path::new(&directory);let exe=root.join("DFO.exe");let ready=exe.is_file()&&!exe.is_symlink()&&client::sha256_file(&exe).is_ok_and(|sha|meow_launcher_core::max_production::CLIENT_SHA256.contains(&sha.as_str()));Ok(client::ClientReport{directory,ready,items:vec![client::CheckItem{name:"115US 客户端".into(),ok:ready,detail:if ready{"主程序版本匹配"}else{"请选择匹配版本的 DFO.exe 所在目录"}.into()}],note:"已检查主程序版本，游戏运行结果以实际启动为准。",warnings:vec![]})}).await.map_err(|_|error("inspection_failed","检查任务失败。"))?;}
     let directory=resolve_directory(&state,directory)?;
     tauri::async_runtime::spawn_blocking(move || client::inspect(&directory))
         .await
@@ -245,7 +250,7 @@ fn clear_credential(state: State<AppState>) -> Result<()> {
     })
 }
 #[tauri::command]
-async fn platform_login(state:State<'_,AppState>,identifier_type:String,identifier:String,password:String)->Result<meow_launcher_core::controlled_coordinator::AccountView>{
+async fn platform_login(state:State<'_,AppState>,identifier_type:String,identifier:String,password:String,remember_password:Option<bool>)->Result<meow_launcher_core::controlled_coordinator::AccountView>{
     use meow_launcher_core::platform_identity::IdentifierType;
     let _operation=state.account_operation.lock().await;
     let _game=state.game_operation.lock().await;
@@ -253,7 +258,19 @@ async fn platform_login(state:State<'_,AppState>,identifier_type:String,identifi
     state.platform_session.lock().await.take();
     let client=state.platform.as_ref().ok_or_else(||error("protocol_unavailable","请使用当前版本的 Max 启动器。"))?;
     let kind=match identifier_type.as_str(){"auto"=>IdentifierType::Auto,"id"=>IdentifierType::Id,"uid"=>IdentifierType::Uid,"email"=>IdentifierType::Email,_=>return Err(error("login_method_unavailable","该登录方式暂未开放。"))};
-    let session=client.login(kind,&identifier,Zeroizing::new(password)).await?;
+    let provider=meow_launcher_core::max_admission::PlatformAccountProvider::new(client.clone());
+    let identifier=identifier.trim().to_owned();
+    let key=credential::platform_key(&identifier_type,&identifier).ok_or_else(||error("invalid_identifier","请输入有效的登录 ID、UID 或邮箱。"))?;
+    if remember_password==Some(false){clear_credential(state.clone())?;}
+    let password=if password.is_empty()&&remember_password==Some(true){
+        let saved=credential::load(&state.data).ok_or_else(||error("password_required","请输入密码。"))?;
+        if saved.identifier!=key{return Err(error("credential_mismatch","保存的密码不属于这个账号或登录类型，请重新输入密码。"));}saved.password
+    }else{Zeroizing::new(password)};
+    let session=match provider.authenticate_as(kind,&identifier,Zeroizing::new(password.to_string())).await{
+        Ok(session)=>session,Err(e)=>{if e.code=="auth_failed"{let _=credential::clear(&state.data);}return Err(e);}
+    };
+    if remember_password==Some(true){if credential::save(&state.data,&key,password.as_str()).is_err(){let _=client.logout(&session).await;return Err(error("credential_save","密码未能加密保存，请取消记住密码后登录，或检查启动器目录是否可写。"));}}
+    drop(password);
     let view=meow_launcher_core::controlled_coordinator::AccountView{uid:session.uid.clone(),nickname:session.nickname.clone(),game_ready:session.game_ready};
     *state.platform_session.lock().await=Some(session);Ok(view)
 }
@@ -370,17 +387,31 @@ async fn complete_password_reset(state:State<'_,AppState>,email:String,code:Stri
 async fn start_authenticated(window: tauri::WebviewWindow, state: State<'_, AppState>, directory: String) -> Result<meow_launcher_core::launch::LaunchResult> {
     if let Some(platform)=&state.platform{
         let _game=state.game_operation.lock().await;
+        let _=launcher_log::event(&state.data,"launch_requested");
         let mut running=state.controlled_running.lock().await;
         if running.as_ref().is_some_and(|r|r.active()||r.quarantined()){return Err(error("game_running","当前游戏尚未退出。"));}running.take();
         let session=state.platform_session.lock().await.clone().ok_or_else(||error("login_required","请先登录。"))?;
         let uid=session.uid.clone();if !session.game_ready{return Err(error("game_provisioning","账号准备中，请稍后重试。"));}
-        let raw=meow_launcher_core::max_production::descriptor().await?;*state.native_target.lock().await=Some(raw.clone());
+        // A validated mapping is reusable for this process; every game socket
+        // still obtains its own authenticated admission through the coordinator.
+        let cached=state.native_target.lock().await.clone();
+        let raw=if let Some(raw)=cached{
+            let target=meow_launcher_core::max_production::endpoint();
+            let mapping=meow_launcher_core::controlled_target::parse(&raw,&meow_launcher_core::max_production::scope(),&target.server_name,target.port)?;
+            if mapping.directory_port!=meow_launcher_core::max_production::DIRECTORY_PORT{return Err(error("target_scope","服务器目录端口与可信目标不一致。"));}
+            let _=launcher_log::event(&state.data,"target_cached_memory");raw
+        }else{
+            let _=launcher_log::event(&state.data,"target_fetch_started");
+            match meow_launcher_core::max_production::descriptor().await{Ok(raw)=>raw,Err(e)=>{let _=launcher_log::event(&state.data,e.code);return Err(e);}}
+        };*state.native_target.lock().await=Some(raw.clone());
+        let _=launcher_log::event(&state.data,"target_validated");
         let scope=meow_launcher_core::max_production::scope();let exchange=std::sync::Arc::new(meow_launcher_core::controlled_exchange::ExchangeClient::new(meow_launcher_core::max_production::EXCHANGE,scope.clone(),None)?);
         let coordinator=meow_launcher_core::controlled_coordinator::Coordinator::new(platform.clone(),meow_launcher_core::max_production::endpoint(),scope,exchange,raw)?;coordinator.adopt_session(session).await?;
         let client_root=std::path::Path::new(&directory).canonicalize().map_err(|_|error("client_host_integrity","请选择完整的 DFO 客户端目录。"))?;
         let launcher=std::env::current_exe().and_then(|p|p.canonicalize()).map_err(|_|error("client_host_integrity","启动器位置无法确认。"))?;meow_launcher_core::client_host::require_bridge_outside_client_root(&launcher,&client_root)?;
         let host_path=client_host_bundle::materialize(&state.data)?;
-        let instance=match generic_review::start_controlled(&host_path,&coordinator,&client_root,&state.data,window.clone()).await{Ok(instance)=>instance,Err(e)=>{if e.code=="login_required"{state.platform_session.lock().await.take();}return Err(e);}};
+        let _=launcher_log::event(&state.data,"native_launch_started");
+        let instance=match generic_review::start_controlled(&host_path,&coordinator,&client_root,&state.data,window.clone()).await{Ok(instance)=>instance,Err(e)=>{let _=launcher_log::event(&state.data,e.code);if e.code=="login_required"{state.platform_session.lock().await.take();}return Err(e);}};
         let result=meow_launcher_core::launch::LaunchResult{pid:instance.started.process_id,uid,message:instance.started.message};*running=Some(instance);let _=window.hide();return Ok(result);
     }
     let directory=resolve_directory(&state,directory)?;
@@ -422,10 +453,10 @@ fn open_news(state: State<AppState>, url: String) -> Result<()> {
     open::that(url.as_str()).map_err(|_| error("browser_open","无法打开浏览器。"))
 }
 #[tauri::command]
-fn open_website(state: State<AppState>) -> Result<()> {
+fn open_website(_state: State<AppState>) -> Result<()> {
     // No caller-provided URLs or shell commands. Registration/reset routes are
     // intentionally unavailable until website delivery is verified.
-    open::that(state.public_config.as_ref().map(|c|c.website_url.as_str()).unwrap_or("https://arad.meowopia.com"))
+    open::that(meow_launcher_core::edition::website_url())
         .map_err(|_| error("browser_open", "无法打开默认浏览器。"))
 }
 #[tauri::command]
@@ -449,12 +480,14 @@ fn open_update(state:State<AppState>)->Result<()> {
 }
 #[tauri::command]
 async fn client_distribution_check(state:State<'_,AppState>,directory:String)->Result<meow_launcher_core::distribution::Plan>{
+    if meow_launcher_core::edition::is_custom(){return Err(error("download_unavailable","当前没有游戏直连下载来源，请选择本地客户端。"));}
     let directory=resolve_directory(&state,directory)?;
     if directory.trim().is_empty(){return Err(error("missing_directory","请先选择客户端下载或更新目录。"));}
     state.client_updates.check(std::path::Path::new(&directory)).await
 }
 #[tauri::command]
 async fn client_distribution_install(state:State<'_,AppState>,directory:String)->Result<meow_launcher_core::distribution::Plan>{
+    if meow_launcher_core::edition::is_custom(){return Err(error("download_unavailable","当前不提供游戏下载。"));}
     let directory=resolve_directory(&state,directory)?;
     if directory.trim().is_empty(){return Err(error("missing_directory","请先选择客户端下载或更新目录。"));}
     let _game=state.game_operation.lock().await;
@@ -465,7 +498,7 @@ fn client_distribution_progress(state:State<AppState>)->meow_launcher_core::dist
 #[tauri::command]
 fn client_distribution_cancel(state:State<AppState>){state.client_updates.cancel();}
 #[tauri::command]
-fn open_client_share()->Result<()>{open::that("https://pan.baidu.com/s/1Li5Z7lpiULNaT4lbbY1KQw?pwd=khug").map_err(|_|error("browser_open","无法打开客户端手动下载页面。"))}
+fn open_client_share()->Result<()>{Err(error("download_unavailable","当前不提供游戏下载入口，请选择本地客户端。"))}
 fn watch_game(app:tauri::AppHandle){
     tauri::async_runtime::spawn(async move {
         loop {
@@ -498,6 +531,11 @@ fn emit_cli(args: &[String], output: &serde_json::Value) -> i32 {
 }
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).is_some_and(|a|a=="--apply-max-update") {
+        let result=args.get(2).ok_or_else(||error("update_apply","缺少更新任务。"))
+            .and_then(|p|meow_launcher_core::max_update::apply(std::path::Path::new(p)));
+        std::process::exit(if result.is_ok(){0}else{1});
+    }
     if args.get(1).is_some_and(|a| {
         a == "--test-launch" || a == "--check-public-config" || a == "--inspect" || a == "--probe" || a == "--probe-contract" || a == "--check-settings" || a == "--check-webview2" || a == "--check-credential" || a == "--credential-selftest" || a == "--credential-clear"
     }) {
@@ -706,7 +744,7 @@ fn main() {
         return;
     }
     let launcher=match &public_config {Some(c)=>LaunchCoordinator::configured(c).expect("validated config"),None=>LaunchCoordinator::default()};
-    let account = match if cfg!(feature="legacy-online"){AccountClient::legacy_online()}else{public_config.as_ref().map(|c|AccountClient::configured(&c.account_base_url,Some(c.realm_id.clone()))).unwrap_or_else(AccountClient::new)} {
+    let account = match if cfg!(feature="legacy-online"){AccountClient::legacy_online()}else{public_config.as_ref().map(|c|AccountClient::configured(&c.account_base_url,Some(c.realm_id.clone()))).unwrap_or_else(||AccountClient::configured("https://mrad.meowopia.com",None))} {
         Ok(c) => c,
         Err(_) => {
             rfd::MessageDialog::new()
@@ -717,7 +755,7 @@ fn main() {
         }
     };
     let brand=public_config.as_ref().map(|c|c.brand.clone()).unwrap_or_else(||"Meowopia".into());
-    let platform=if !cfg!(feature="legacy-online"){Some(meow_launcher_core::platform_identity::Client::new("https://arad.meowopia.com").expect("fixed HTTPS platform origin"))}else{None};
+    let platform=if !cfg!(feature="legacy-online"){Some(meow_launcher_core::platform_identity::Client::new("https://mrad.meowopia.com").expect("fixed HTTPS platform origin"))}else{None};
     // 更新源：服主显式配置优先；定制版没有配置时用编译期固定的官网地址；
     // 通用版没有配置就留空，检查更新会明确提示未配置。
     let update_base=match public_config.as_ref().and_then(|c|c.update_base()) {
@@ -728,7 +766,6 @@ fn main() {
     let client_updates=match public_config.as_ref().map(|c|c.client_source()) {
         Some(Ok(Some(source)))=>meow_launcher_core::distribution::Engine::new(source),
         Some(Err(_))=>{rfd::MessageDialog::new().set_title(format!("{} · 发行配置错误", meow_launcher_core::edition::display_name())).set_description("发行配置里的客户端下载源无效，请让服主重新生成。").show();return;}
-        _ if meow_launcher_core::edition::is_custom()=>meow_launcher_core::distribution::Engine::new(meow_launcher_core::distribution::Source::meowopia()),
         _=>meow_launcher_core::distribution::Engine::new(meow_launcher_core::distribution::Source::unconfigured()),
     };
     let _ = launcher_log::event(&data, "app_started");
@@ -738,36 +775,48 @@ fn main() {
     if let Ok(arguments)=std::env::var("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS") {
         if let Some(window)=context.config_mut().app.windows.first_mut(){window.additional_browser_args=Some(arguments);}
     }
+    // Explicit local QA isolates the single-instance mutex from a player's open launcher.
+    // This changes no account, target, authentication or storage permissions.
+    if std::env::var("MEOW_LAUNCHER_QA_INSTANCE").as_deref()==Ok("1") && std::env::var_os("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS").is_some(){
+        use sha2::Digest;
+        let suffix=format!("{:x}",sha2::Sha256::digest(package_directory.to_string_lossy().as_bytes()));
+        context.config_mut().identifier.push_str(&format!(".qa.{}",&suffix[..16]));
+    }
     let window_title=format!("{} · {brand}", meow_launcher_core::edition::display_name());
     let result = tauri::Builder::default()
         .setup(move |app| {
             if let Some(w) = app.get_webview_window("main") {
                 w.set_icon(tauri::image::Image::new_owned(
-                    include_bytes!("../icons/site-favicon.rgba").to_vec(), 400, 400,
+                    include_bytes!("../icons/mrad.rgba").to_vec(), 400, 400,
                 ))?;
                 w.set_title(&window_title)?;
-                w.center()?;
+                window_shape::fit_main(&w)?;
                 window_shape::apply_webview(&w);
+                w.show()?;
             }
             let show=tauri::menu::MenuItem::with_id(app,"show","打开启动器",true,None::<&str>)?;
             let exit=tauri::menu::MenuItem::with_id(app,"exit","退出启动器",true,None::<&str>)?;
             let menu=tauri::menu::Menu::with_items(app,&[&show,&exit])?;
             tauri::tray::TrayIconBuilder::with_id("launcher-tray")
-                .icon(tauri::image::Image::new_owned(include_bytes!("../icons/site-favicon.rgba").to_vec(),400,400))
+                .icon(tauri::image::Image::new_owned(include_bytes!("../icons/mrad.rgba").to_vec(),400,400))
                 .tooltip(format!("{window_title} · 点击恢复窗口"))
                 .menu(&menu).show_menu_on_left_click(false)
                 .on_menu_event(|app,event|match event.id.as_ref(){"show"=>restore(app),"exit"=>app.exit(0),_=>{}})
                 .on_tray_icon_event(|tray,event| {
                     if matches!(event,tauri::tray::TrayIconEvent::Click{button:tauri::tray::MouseButton::Left,button_state:tauri::tray::MouseButtonState::Up,..}) {restore(tray.app_handle());}
                 }).build(app)?;
+            meow_launcher_core::max_update::confirm_startup().map_err(|e|e.message)?;
             Ok(())
         })
         .on_window_event(|window,event|{
+            if matches!(event,tauri::WindowEvent::ScaleFactorChanged{..}) {
+                if let Some(w)=window.app_handle().get_webview_window(window.label()) {let _=window_shape::fit_main(&w);}
+            }
             if matches!(event,tauri::WindowEvent::Resized(_)|tauri::WindowEvent::ScaleFactorChanged{..}){window_shape::apply(window);}
             if let tauri::WindowEvent::CloseRequested{api,..}=event {
                 let state=window.app_handle().state::<AppState>();
                 let tray=settings::load(&state.data.join("settings.json")).map(|s|s.close_to_tray).unwrap_or(false);
-                if tray {api.prevent_close();let _=window.hide();}
+                if tray && window.label()=="main" {api.prevent_close();let _=window.hide();}
             }
         })
         .plugin(tauri_plugin_single_instance::init(|app, _, _| {
@@ -780,6 +829,7 @@ fn main() {
         .manage(AppState {
             data,
             updater:meow_launcher_core::update::Updater::new(&update_base,meow_launcher_core::update::Program::Launcher,if cfg!(feature="legacy-online"){"legacy-online"}else{"platform-v1"},env!("CARGO_PKG_VERSION")),
+            max_updater:meow_launcher_core::max_update::Updater::default(),
             client_updates,
             game_operation:tokio::sync::Mutex::new(()),
             settings_lock: Mutex::new(()),
@@ -797,6 +847,21 @@ fn main() {
             theme_override,
         })
         .invoke_handler(tauri::generate_handler![
+            official_ui::official_config,
+            official_ui::max_saved_credential,
+            official_ui::max_update_status,
+            official_ui::max_update_check,
+            official_ui::max_update_download,
+            official_ui::max_update_install,
+            official_ui::official_save_config,
+            official_ui::official_account_status,
+            official_ui::official_game_status,
+            official_ui::official_open_settings,
+            official_ui::official_open_path,
+            official_ui::official_open_url,
+            official_ui::official_logs,
+            official_ui::max_admission_status,
+            official_ui::max_admission_pending,
             client_distribution_check,
             client_distribution_install,
             client_distribution_progress,

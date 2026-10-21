@@ -36,6 +36,7 @@ pub fn unix_now() -> u64 {
 }
 
 pub mod update;
+pub mod max_update;
 pub mod distribution;
 pub mod extensions;
 
@@ -51,3 +52,7 @@ pub mod controlled_bridges;
 pub mod platform_identity;
 pub mod controlled_coordinator;
 pub mod max_production;
+// Preserved shared admission semantics; independent of the retired Beta checkout.
+pub mod launch_contract;
+pub mod account_provider;
+pub mod max_admission;

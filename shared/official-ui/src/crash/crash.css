@@ -1,0 +1,157 @@
+/* Official Crash window (1601x910) — values from the chunk's tailwind classes:
+   bg-[#353535], text-[#FCFCFC] text-[18px] font-[600], buttons 176x48 etc. */
+html,
+body,
+#root {
+  background: #353535;
+}
+
+.crash-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 24px;
+  background: #353535;
+  color: #fcfcfc;
+  font-family: 'DNF Common', 'Microsoft YaHei', sans-serif;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+  -webkit-app-region: drag;
+}
+
+.crash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.crash-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fcfcfc;
+  text-align: center;
+}
+
+.crash-icon {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 24px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.crash-title,
+.crash-sub {
+  margin: 0;
+}
+
+.crash-sub {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.crash-actions {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  -webkit-app-region: no-drag;
+}
+
+.crash-btn {
+  width: 176px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #484b4d;
+  border-radius: 4px;
+  background: transparent;
+  color: #c7c7c7;
+  font-size: 20px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.crash-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.crash-btn.is-solid {
+  border-color: transparent;
+  background: #5d5f61;
+  color: #ffffff;
+}
+
+.crash-btn.is-solid:hover {
+  opacity: 0.8;
+}
+
+.crash-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1312px;
+  -webkit-app-region: no-drag;
+}
+
+.crash-detail-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+}
+
+.crash-copy {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1b9aff;
+  font-size: 20px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crash-copy:hover {
+  color: #1b9aff;
+}
+
+.crash-stack {
+  width: 100%;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 20px;
+  line-height: 28px;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.crash-stack::-webkit-scrollbar {
+  width: 8px;
+}
+
+.crash-stack::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}

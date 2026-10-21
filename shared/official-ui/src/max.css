@@ -1,0 +1,23 @@
+/* Max changes content only; all shell positions and sizes come from official.css. */
+.max-brand{position:relative;display:flex;justify-content:center;align-items:center;color:#fff}
+.max-brand>img{display:block;width:100%;height:100%;object-fit:contain}
+.max-account-form{padding-top:36px}
+.max-login-heading{width:100%;text-align:center;margin-bottom:25px}
+.max-login-heading>span{font-size:10px;letter-spacing:4px;color:#ffffff5c}
+.max-login-heading h1{font-weight:400;font-size:24px;margin:10px 0 0;letter-spacing:3px}
+.max-account-fields{width:100%}
+.max-label{display:block;font-size:12px;color:#ffffff8c;margin:0 0 9px}
+.max-identifier-row{display:flex;gap:8px;margin-bottom:16px}
+.max-identifier-row select{width:101px;flex:none;border:1px solid #ffffff1f;border-radius:12px;background:#242124cc;color:#ccc;font-family:inherit;font-size:12px;padding:0 8px;outline:none}
+.max-identifier-row select:focus{border-color:#ffffff80}
+.ol-sidebar .max-identifier-row input.ol-input{min-width:0;padding:0 12px}
+.max-form-row{justify-content:space-between;margin-top:15px;font-size:12px}
+.max-account-form .ol-link{background:none;border:0;padding:0;font:inherit}
+.max-account-form .ol-input{height:54px}
+.max-login-error{min-height:19px;width:100%;font-size:12px;line-height:19px;color:#ff9b9d;margin:12px 0 3px;text-align:left}
+.max-account-form .ol-submit{margin-top:6px;width:100%}
+.max-login-links{display:flex;justify-content:center;gap:6px;margin-top:17px;font-size:12px;color:#ffffff66}
+.max-agreement{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:10px;line-height:20px;color:#ffffff80;margin-top:21px;width:100%}
+.max-agreement .ol-check{opacity:1}
+.max-official-lobby .snapshot-product-label{display:none}
+.max-account-flow{padding-top:19px}.max-flow-back{align-self:flex-start;font-size:12px!important;margin-bottom:12px}.max-account-flow .max-login-heading{margin-bottom:18px}.max-flow-field{margin-bottom:13px}.ol-sidebar .max-account-flow input.ol-input{height:43px;font-size:14px}.max-flow-field .max-label{margin-bottom:6px}.max-flow-consent{font-size:11px;line-height:1.8;align-items:flex-start;margin-top:8px}.max-flow-note{font-size:12px;line-height:1.9;color:#ffffff8c;margin:0 0 18px;overflow-wrap:anywhere}.max-flow-note strong{font-weight:400;color:#ddd;display:block}.max-resend{font-size:12px!important;margin-top:4px}.max-resend:disabled{color:#ffffff4d;cursor:default}.max-account-flow .max-login-error{margin-top:10px;min-height:30px}.max-account-flow .ol-submit{height:56px;font-size:20px}.max-login-error.is-success{color:#b8dbb7}

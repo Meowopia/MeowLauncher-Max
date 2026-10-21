@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "author": "zkonikishi",
+  "status": "source-candidate-not-stable-release",
+  "resolution": {
+    "design": [
+      1280,
+      720
+    ],
+    "range": "1080p to 16K and ultrawide; actual pixel dimensions drive scale",
+    "native4KChecked": true,
+    "higherResolutionHardwareChecked": false
+  },
+  "diagnostics": {
+    "nativeTypecheck": true,
+    "nodeTests": 9,
+    "isolatedRendererChecks": 43,
+    "projectionTest": 1,
+    "productExeRebuilt": false
+  },
+  "dependencyRelocation": {
+    "frontendBuild": true,
+    "rendererChecks": 43,
+    "rustCheckSeconds": 23.08,
+    "externalBetaDirectoryRequired": false
+  },
+  "exclusions": [
+    "game resources/artwork/fonts/video",
+    "runtime binaries",
+    "credentials/private keys/password hashes",
+    "player DB/saves/raw dumps/session logs",
+    "protected deployment configuration"
+  ],
+  "unresolved": [
+    "global client heap-corruption crash",
+    "unproven native v2 carrier/readiness",
+    "complete gameplay/multiplayer acceptance"
+  ],
+  "feedChanged": false
+}

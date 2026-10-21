@@ -1,13 +1,14 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MeowLauncher",
-  "version": "0.7.1",
+  "productName": "MeowLauncher Max",
+  "version": "26.3.0-snapshot-3",
   "identifier": "com.meowopia.oo-launcher",
-  "build": { "frontendDist": "../ui" },
+  "build": { "frontendDist": "../official-dist" },
   "app": {
     "withGlobalTauri": true,
-    "windows": [{ "label": "main", "title": "MeowLauncher · 86s4a21", "width": 1280, "height": 728, "resizable": false, "decorations": false, "center": true }],
-    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" }
+    "windows": [{ "label": "main", "title": "MeowLauncher Max · 26.3-snapshot-3", "width": 1280, "height": 720, "resizable": false, "decorations": false, "transparent": true, "shadow": false, "visible": false, "center": true }],
+    "security": { "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" }
   },
-  "bundle": { "active": false, "icon": ["icons/site-favicon.ico"] }
+  "bundle": { "active": false, "publisher": "zkonikishi", "icon": ["icons/mrad.ico"] }
 }
+

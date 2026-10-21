@@ -14,6 +14,8 @@ pub struct Settings {
     pub close_to_tray:bool,
     #[serde(default="enabled")]
     pub restore_after_game:bool,
+    #[serde(default="enabled")]
+    pub launcher_auto_update:bool,
 }
 fn enabled()->bool{true}
 impl Default for Settings {
@@ -26,6 +28,7 @@ impl Default for Settings {
             identifier: String::new(),
             close_to_tray:true,
             restore_after_game:true,
+            launcher_auto_update:true,
         }
     }
 }

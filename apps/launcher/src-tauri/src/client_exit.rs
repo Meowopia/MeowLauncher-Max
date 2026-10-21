@@ -80,11 +80,11 @@ mod win{
 #[cfg(windows)]pub use win::Process;
 
 #[cfg(windows)]
-pub fn observe(process:Process,logs:&Path,verified_image_sha:&'static str,launcher_cancel:Arc<AtomicBool>)->tokio::task::JoinHandle<()>{
-    observe_inner(process,logs,verified_image_sha,launcher_cancel,true)
+pub fn observe(process:Process,logs:&Path,verified_image_sha:&'static str,launcher_cancel:Arc<AtomicBool>,identity:super::exit_event::Identity,window:tauri::WebviewWindow)->tokio::task::JoinHandle<()>{
+    observe_inner(process,logs,verified_image_sha,launcher_cancel,true,Some((identity,window)))
 }
 #[cfg(windows)]
-fn observe_inner(process:Process,logs:&Path,verified_image_sha:&'static str,launcher_cancel:Arc<AtomicBool>,query_wer:bool)->tokio::task::JoinHandle<()>{
+fn observe_inner(process:Process,logs:&Path,verified_image_sha:&'static str,launcher_cancel:Arc<AtomicBool>,query_wer:bool,notification:Option<(super::exit_event::Identity,tauri::WebviewWindow)>)->tokio::task::JoinHandle<()>{
     let output=logs.join("native-exit.json");
     let _=std::fs::write(logs.join("native-observer.json"),serde_json::json!({"schema":"native-observer-v1","armed":true,"pid":process.pid,"readOnlyHandle":true}).to_string());
     tokio::spawn(async move{
@@ -97,10 +97,24 @@ fn observe_inner(process:Process,logs:&Path,verified_image_sha:&'static str,laun
         // Persist the actual exit immediately. Delayed WER collection must not
         // lose that code if the player closes the launcher in the meantime.
         use std::io::{Write,Seek,SeekFrom};
+        if let Some((identity,_))=&notification {
+            record["instanceId"]=serde_json::json!(identity.instance_id);
+            record["generation"]=serde_json::json!(identity.generation);
+        }
+        if result.is_err(){record["launcherCancelRequested"]=serde_json::json!(launcher_cancel.load(Ordering::SeqCst));}
         record["werStatus"]=serde_json::json!("pending");
-        let mut file=match std::fs::OpenOptions::new().create_new(true).write(true).open(&output){Ok(file)=>file,Err(_)=>return};
-        let initial=match serde_json::to_vec_pretty(&record){Ok(bytes)=>bytes,Err(_)=>return};
-        if file.write_all(&initial).and_then(|_|file.sync_all()).is_err(){return;}
+        let mut file=std::fs::OpenOptions::new().create_new(true).write(true).open(&output).ok();
+        let saved=match (&mut file,serde_json::to_vec_pretty(&record)) {
+            (Some(file),Ok(bytes))=>file.write_all(&bytes).and_then(|_|file.sync_all()).is_ok(),_=>false
+        };
+        // Notify before delayed WER collection. Storage failure must not turn a
+        // verified abnormal exit into a successful or missing UI observation.
+        if let Some((identity,window))=&notification {
+            use tauri::Emitter;
+            let _=window.emit("game-native-exited",super::exit_event::project(identity,&record,saved));
+        }
+        if !saved{return;}
+        let mut file=file.unwrap();
         if result.is_ok()&&query_wer{
             match wer(process.pid,observed).await{
                 Ok(value)=>{record["werQueryAttempts"]=serde_json::json!(value.attempts);record["faultEvents"]=serde_json::json!(value.faults);record["werStatus"]=serde_json::json!(if value.faults.is_empty(){"no_matching_event"}else{"matched"});},
@@ -140,7 +154,7 @@ fn observe_inner(process:Process,logs:&Path,verified_image_sha:&'static str,laun
         let mut child=std::process::Command::new(&image).args(["--exact","client_exit::tests::exit_fixture"]).env("MEOW_EXIT_OBSERVER_FIXTURE","1").stdout(std::process::Stdio::null()).creation_flags(0x08000000).spawn().unwrap();
         let process=Process::open(child.id(),&image,0,u64::MAX).unwrap();
         let root=std::env::temp_dir().join(format!("native-exit-qa-{}-{}",std::process::id(),meow_launcher_core::unix_now()));std::fs::create_dir(&root).unwrap();
-        let observer=observe_inner(process,&root,sha,Arc::new(AtomicBool::new(false)),false);
+        let observer=observe_inner(process,&root,sha,Arc::new(AtomicBool::new(false)),false,None);
         assert_eq!(child.wait().unwrap().code(),Some(37));observer.await.unwrap();
         let record:serde_json::Value=serde_json::from_slice(&std::fs::read(root.join("native-exit.json")).unwrap()).unwrap();
         assert_eq!(record["exitCodeUnsigned"],37);assert_eq!(record["exitCodeHex"],"0x00000025");assert_eq!(record["launcherCancelRequested"],false);assert_eq!(record["memoryOrPayloadRecorded"],false);assert!(!root.join("host-exit.json").exists());

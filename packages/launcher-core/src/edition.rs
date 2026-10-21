@@ -18,7 +18,11 @@ pub fn is_custom() -> bool {
 }
 /// Display branding is separate from the stable update protocol identity.
 pub fn display_name() -> &'static str {
-    if is_custom() { "MeowLauncher Max" } else { "MeowLauncher" }
+    if is_custom() { "MeowLauncher Max" } else { "MeowLauncher Beta" }
+}
+/// Product homepage, independent of the configurable account/content services.
+pub fn website_url() -> &'static str {
+    if is_custom() { "https://mrad.meowopia.com" } else { "https://github.com/zkonikishi/MeowLauncher" }
 }
 /// Meowopia's own origin. Only the custom edition may fall back to it.
 pub const MEOWOPIA_ORIGIN: &str = "https://arad.meowopia.com";

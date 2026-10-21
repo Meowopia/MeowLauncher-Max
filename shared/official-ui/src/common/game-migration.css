@@ -1,0 +1,305 @@
+/* Official GameMigration window (720x438) — CSS module values from
+   index-CmMUR3zD.css (gameMigration__k6QFK / diskItem__M5cGj / ...). */
+.cmn-root.is-game-migration .gm-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 28px 8px;
+  gap: 18px;
+}
+
+.gm-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.gm-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.gm-heading-disk {
+  color: #ffffff;
+}
+
+.gm-select {
+  position: relative;
+}
+
+.gm-select-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 70px;
+  padding: 0 22px 0 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #ffffff0f;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.gm-select-box:hover,
+.gm-select-box.is-open {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.gm-placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gm-refreshing {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+}
+
+.gm-loading {
+  width: 22px;
+  height: 22px;
+  animation: gm-spin 1.6s linear infinite;
+}
+
+@keyframes gm-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gm-arrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+  transition: transform 0.25s ease;
+}
+
+.gm-select-box.is-open .gm-arrow {
+  transform: rotate(180deg);
+}
+
+.gm-disk-inline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.gm-disk-inline-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gm-disk-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.gm-disk-name {
+  font-size: 18px;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gm-disk-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1;
+  font-family: 'DNF Common', 'Microsoft YaHei', sans-serif;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.gm-disk-meta.is-error {
+  color: #b7323e;
+}
+
+.gm-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 8px;
+  max-height: 196px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #292d30;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.gm-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gm-dropdown::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gm-disk-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  height: 70px;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gm-disk-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gm-disk-item.is-disabled,
+.gm-disk-item:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.gm-disk-item.is-disabled:hover {
+  background: transparent;
+}
+
+.gm-disk-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.gm-hint {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gm-size {
+  color: #31afd6;
+}
+
+.gm-progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin: 10px 0 2px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.gm-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1fa7de 0%, #80d0c7 100%);
+  transition: width 0.16s linear;
+}
+
+.gm-status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gm-done {
+  margin: 0;
+  align-self: center;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.gm-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: center;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #ffffff;
+  text-align: center;
+}
+
+.gm-error p {
+  margin: 0;
+}
+
+.gm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 0 14px;
+}
+
+.gm-btn {
+  min-width: 96px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.gm-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.gm-btn.is-primary {
+  border-color: #c8323c;
+  background: #c8323c;
+}
+
+.gm-btn.is-primary:hover {
+  background: #d9404a;
+}
+
+.gm-btn.is-disabled,
+.gm-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gm-state {
+  display: none;
+}

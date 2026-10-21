@@ -1,4 +1,20 @@
 //! Clip the native window as well as its WebView; CSS cannot clip an HWND.
+#[path="window_layout.rs"] mod layout;
+// One 1280x720 design canvas. Scale the whole canvas with display resolution,
+// independently of OS DPI: 1080p=1x, 1440p=4/3x, 4K=2x.
+pub fn fit_main<R:tauri::Runtime>(window:&tauri::WebviewWindow<R>)->tauri::Result<()> {
+    if let Some(monitor)=window.current_monitor()? {
+        let area=monitor.work_area();
+        let plan=layout::plan((monitor.size().width,monitor.size().height),(area.size.width,area.size.height),monitor.scale_factor());
+        window.set_size(tauri::PhysicalSize::new(plan.width,plan.height))?;
+        window.set_zoom(plan.zoom)?;
+    } else {window.set_size(tauri::PhysicalSize::new(1280,720))?;window.set_zoom(1.0/window.scale_factor()?)?;}
+    window.center()
+}
+
+pub fn fit_settings<R:tauri::Runtime>(window:&tauri::WebviewWindow<R>)->tauri::Result<()> {
+    fit_main(window)
+}
 #[cfg(windows)]
 mod win {
     use std::ffi::c_void;
@@ -11,7 +27,6 @@ mod win {
         fn GetWindowRect(hwnd:*mut c_void, rect:*mut Rect)->i32;
         fn GetClientRect(hwnd:*mut c_void, rect:*mut Rect)->i32;
         fn ClientToScreen(hwnd:*mut c_void, point:*mut Point)->i32;
-        fn GetDpiForWindow(hwnd:*mut c_void)->u32;
         fn SetWindowRgn(hwnd:*mut c_void, region:*mut c_void, redraw:i32)->i32;
         fn GetWindowRgn(hwnd:*mut c_void, region:*mut c_void)->i32;
     }
@@ -28,7 +43,9 @@ mod win {
     }
     pub fn apply(hwnd:*mut c_void) {
         unsafe {
-            let rounded=2u32;
+            // Keep one custom 24px silhouette. DWM's separate rounding/shadow
+            // would add a second edge (and a white frame on Windows 10).
+            let rounded=1u32; // DWMWCP_DONOTROUND: SetWindowRgn owns the shape.
             let no_border=0xfffffffeu32;
             DwmSetWindowAttribute(hwnd,33,&rounded as *const _ as _,4);
             DwmSetWindowAttribute(hwnd,34,&no_border as *const _ as _,4);
@@ -45,7 +62,8 @@ mod win {
             let right=left+client.right-client.left;
             let bottom=top+client.bottom-client.top;
             if right<=left || bottom<=top {return;}
-            let diameter=(40u32.saturating_mul(GetDpiForWindow(hwnd).max(96))/96) as i32;
+            // Match CSS radius after whole-canvas zoom, not OS text DPI.
+            let diameter=(48.0*(right-left) as f64/1280.0).round().max(1.0) as i32;
             let region=CreateRoundRectRgn(left,top,right,bottom,diameter,diameter);
             let current=CreateRoundRectRgn(0,0,1,1,0,0);
             if !current.is_null(){
@@ -88,6 +106,19 @@ mod win {
             DeleteObject(region);
         }
     }
+
+    #[test]
+    fn matches_css_24px_radius_instead_of_leaving_a_20px_white_arc() {
+        unsafe {
+            let region=CreateRoundRectRgn(0,0,1600,910,48,48);
+            assert!(!region.is_null());
+            for (x,y) in [(3,12),(1596,12),(3,897),(1596,897)] {
+                assert_eq!(PtInRegion(region,x,y),0);
+            }
+            assert_ne!(PtInRegion(region,800,455),0);
+            DeleteObject(region);
+        }
+    }
 }
 pub fn apply<R:tauri::Runtime>(window:&tauri::Window<R>) {
     #[cfg(windows)]
@@ -97,3 +128,4 @@ pub fn apply_webview<R:tauri::Runtime>(window:&tauri::WebviewWindow<R>) {
     #[cfg(windows)]
     if let Ok(hwnd)=window.hwnd(){win::apply(hwnd.0 as _);}
 }
+

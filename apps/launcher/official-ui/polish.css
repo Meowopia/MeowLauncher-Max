@@ -1,0 +1,141 @@
+/* Max-only finish over the shared official layout. No Beta source mutation. */
+:root { color-scheme: dark; --max-accent:#ee3943; --max-muted:#aeb3bf; }
+.max-exit-diagnostic {position:fixed;right:24px;bottom:120px;z-index:310;width:360px;padding:20px;background:#171a21;border:1px solid #ffffff30;border-radius:16px;box-shadow:0 12px 40px #0008;color:#edf0f6;font:13px/1.7 'Microsoft YaHei UI',sans-serif;}
+.max-exit-diagnostic>button {position:absolute;top:4px;right:8px;border:0;background:transparent;color:#c3cad5;font-size:22px;cursor:pointer;}
+.max-exit-diagnostic>p {margin:4px 0 12px;padding-right:12px;overflow-wrap:anywhere;}
+.max-exit-diagnostic dl {display:grid;grid-template-columns:76px 1fr;gap:4px 12px;margin:0;}
+.max-exit-diagnostic dt {color:#aeb3bf;}.max-exit-diagnostic dd {margin:0;}
+html, body, #root { width:100%;height:100%;background:transparent; }
+.max-design-canvas {--max-design-height:720px;}
+.max-design-canvas .ol-shell, .max-design-canvas .shell {width:1280px;height:720px;}
+button, input, select { font-family:inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline:2px solid #f5a0a5; outline-offset:3px;
+}
+button:disabled { cursor:not-allowed; }
+.max-official-login, .max-official-lobby { isolation:isolate; }
+.max-official-login .ol-sidebar {
+  background:linear-gradient(150deg,#23252bf5,#17191ff5);
+  border-color:#ffffff20;
+  box-shadow:0 20px 64px #0007,inset 0 1px #ffffff08;
+  backdrop-filter:blur(24px);
+}
+.max-official-login .ol-sidebar-scroll {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4c515e transparent;}
+.max-official-login .ol-sidebar-scroll>.ol-content-box {flex-shrink:0;padding-bottom:20px;}
+.max-official-login .max-login-heading h1 {font-size:24px;font-weight:500;letter-spacing:2px;}
+.max-official-login .max-login-heading>span {color:#a1a6b2;letter-spacing:3px;}
+.max-official-login .max-label {color:#c5c9d2;line-height:18px;}
+.max-official-login .max-account-form .ol-input,
+.max-official-login .max-identifier-row select {
+  background:#ffffff05;border:1px solid #ffffff26;box-shadow:inset 0 1px 2px #0002;
+  border-radius:12px;color:#f2f3f6;transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.max-official-login .max-account-form .ol-input::placeholder {color:#969ba7;font-size:14px;}
+.max-official-login .max-account-form .ol-input:hover,
+.max-official-login .max-identifier-row select:hover {border-color:#ffffff4d;background:#ffffff09;}
+.max-official-login .max-account-form .ol-input:focus,
+.max-official-login .max-identifier-row select:focus {
+  outline:none;border-color:#f1767d;box-shadow:0 0 0 3px #ee39431f;
+}
+.max-official-login .max-identifier-row select {padding:0 10px;color:#d4d7de;}
+.max-official-login .max-account-form .ol-link {color:#b6c9ed;}
+.max-official-login .max-account-form .ol-link:hover {color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.max-official-login .ol-check {opacity:1;color:#c2c6d0;gap:8px;align-items:center;}
+.max-official-login input[type=checkbox] {
+  appearance:none;display:inline-grid;place-content:center;flex:none;width:16px;height:16px;
+  margin:0;border:1px solid #9197a5;border-radius:4px;background:#15171d;cursor:pointer;
+}
+.max-official-login input[type=checkbox]:checked {background:var(--max-accent);border-color:var(--max-accent);}
+.max-official-login input[type=checkbox]:checked::after {
+  content:'';width:8px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);
+}
+.max-official-login .max-agreement {font-size:11px;gap:4px 6px;line-height:20px;}
+.max-official-login .max-login-links {color:var(--max-muted);}
+.max-official-login .max-login-error {color:#ffb4b8;}
+.max-official-login .max-login-error.is-success {color:#9bd5b0;}
+.max-official-login .ol-submit {
+  color:#fff;background:var(--max-accent);font-size:20px;font-weight:600;letter-spacing:6px;
+  box-shadow:0 6px 18px #ee394328;transition:background .15s,box-shadow .15s;
+}
+.max-official-login .ol-submit:hover {background:#f14b54;box-shadow:0 8px 24px #ee39433d;}
+.max-official-login .ol-submit:disabled {color:#ffffffa8;background:#7a333b;box-shadow:none;}
+.max-official-lobby .collection-rail {background:#1b1d24eb;border-color:#ffffff1f;}
+.max-official-lobby .news-panel {background:#1b1e26ed;backdrop-filter:blur(20px);}
+.max-official-lobby .news-panel::before {opacity:.15;}
+.max-official-lobby .game-agreement {background:#171a22ed;border:1px solid #ffffff1f;line-height:1.7;}
+.max-official-lobby .topbar {text-shadow:0 1px 4px #0008;}
+.modal {border-color:#ffffff24;box-shadow:0 24px 80px #0008;}
+.game-modal .game-modal-text {overflow-wrap:anywhere;line-height:1.8;color:#e5e8ef;}
+.game-modal .game-modal-actions {gap:16px;flex-wrap:wrap;}
+.game-modal .game-modal-actions .btn {min-width:160px;max-width:100%;}
+.game-modal .modal-head h2 {font-size:20px;}
+.game-modal .modal-title-extra {color:#aeb4c2;}
+.game-modal[data-testid=game-error-modal] {width:min(640px,92vw);height:auto;min-height:320px;max-height:calc(100vh - 48px);}
+.game-modal[data-testid=game-error-modal] .modal-body {gap:24px;padding:24px 32px 28px;overflow-y:auto;}
+.game-modal[data-testid=game-error-modal] .game-error-content {padding:8px 0;font-size:17px;overflow-wrap:anywhere;gap:12px;}
+.game-modal .game-error-code {font-size:13px;color:#aab2c2;overflow-wrap:anywhere;}
+.game-modal .btn.primary, .modal .btn.primary {color:#fff;background:#ee3943;border-color:#ee3943;}
+.game-modal .btn.ghost {color:#e7ebf3;background:#ffffff0b;border-color:#ffffff24;}
+.set-root {width:100%;height:100%;padding:0;}
+.set-shell {
+  background:#171a21;border:1px solid #ffffff20;border-radius:24px;
+  box-shadow:inset 0 1px #ffffff06;backdrop-filter:none;
+}
+.set-titlebar {border-bottom:1px solid #ffffff0c;}
+.set-nav {background:#12151a40;}
+.set-nav-btn {color:#afb6c5;border-radius:12px;transition:background .15s,color .15s;}
+.set-nav-btn:hover {background:#ffffff08;color:#f2f4f8;}
+.set-nav-btn.is-active {background:#ee39431c;color:#fff;}
+.set-tab-title {font-weight:500;letter-spacing:.5px;}
+.set-content {scrollbar-width:thin;scrollbar-color:#4c515e transparent;}
+.set-group {background:#21252e;border-color:#ffffff0e;border-radius:16px;padding:16px 20px;margin-bottom:20px;}
+.set-group-head {color:#aeb6c6;font-size:12px;font-weight:500;letter-spacing:.5px;margin-bottom:8px;}
+.set-row {gap:12px;padding:12px 0;min-height:60px;border-bottom-color:#ffffff0c;}
+.set-row-title {font-weight:400;color:#eef0f6;line-height:1.5;}
+.set-row-sub {color:#aab2c2;line-height:1.7;word-break:normal;overflow-wrap:anywhere;}
+.set-row-sub.mono {font-family:'Segoe UI','Microsoft YaHei UI',sans-serif;font-size:12px;}
+.set-btn {flex:none;min-height:36px;border-radius:10px;border-color:#ffffff24;background:#ffffff09;color:#edf0f6;}
+.set-btn:hover {background:#ffffff12;border-color:#ffffff45;}
+.set-btn:disabled {opacity:.5;}
+.set-switch {background:#ffffff0d;border-color:#ffffff2e;}
+.set-switch.is-on {background:#ee3943;border-color:#ee3943;}
+.set-content>p[role=status] {padding:12px 16px;border:1px solid #ffffff16;background:#ffffff06;border-radius:12px;}
+.max-update-progress {width:100%;height:5px;margin-top:12px;accent-color:var(--max-accent);}
+@media (max-height:820px) {
+  .max-official-login .ol-sidebar {top:50%;transform:translateY(-50%);max-height:calc(100vh - 112px);}
+  .max-official-login .ol-sidebar-scroll {overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4c515e transparent;}
+  .max-official-login .max-account-form {padding-top:26px;padding-bottom:20px;flex-shrink:0;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .max-official-login *, .set-root * {transition:none!important;scroll-behavior:auto!important;}
+}
+/* 1080p compact layout. Also covers 125/150% Windows text scaling. */
+@media (min-width:0px) {
+  .max-official-login .ol-logo {left:24px;top:26px;width:174px;height:70px;}
+  .max-official-login .ol-topbar {height:52px;}
+  .max-official-login .ol-window-controls {top:20px;right:24px;gap:16px;}
+  .max-official-login .ol-sidebar {width:360px;height:500px;right:24px;top:50%;transform:translateY(-50%);max-height:calc(var(--max-design-height,100vh) - 104px);border-radius:24px;}
+  .max-official-login .ol-content-box {padding-left:24px;padding-right:24px;}
+  .max-official-login .max-account-form {padding-top:24px;padding-bottom:16px;}
+  .max-official-login .max-login-heading {margin-bottom:18px;}
+  .max-official-login .max-login-heading h1 {font-size:22px;}
+  .max-official-login .max-account-form .ol-input {height:46px;font-size:14px;}
+  .max-official-login .max-account-form .ol-submit {height:54px;font-size:18px;}
+  .max-official-login .max-identifier-row {margin-bottom:12px;}
+  .max-official-login .max-form-row {margin-top:12px;}
+  .max-official-login .max-login-links {margin-top:12px;}
+  .max-official-login .max-agreement {margin-top:14px;}
+  .max-official-lobby .brand {top:26px;left:24px;width:174px;height:70px;}
+  .max-official-lobby .brand.is-shifted {left:120px;}
+  .max-official-lobby .collection-rail {width:76px;top:24px;bottom:24px;}
+  .max-official-lobby .collection-header-icon {width:58px;height:53px;}
+  .max-official-lobby .news-operations {left:24px;bottom:40px;width:360px;}
+  .max-official-lobby .news-operations.show-collection {left:100px;}
+  .max-official-lobby .news-carousel {width:360px;height:180px;}
+  .max-official-lobby .banner-wrapper {height:168px;}
+  .max-official-lobby .news-panel {width:360px;height:160px;}
+  .max-official-lobby .news-tabs {gap:20px;margin:0 16px;}
+  .max-official-lobby .launch-block {right:112px;bottom:24px;width:320px;}
+  .max-official-lobby .game-agreement {width:300px;}
+  .max-official-lobby .game-button-wrapper, .max-official-lobby .launch-btn {max-width:320px;}
+}

@@ -1,0 +1,167 @@
+/* Official "Notify" toast (380x155). The main process owns the window size and the
+   bottom-right placement; this stylesheet draws only the inner card. */
+@font-face {
+  font-family: 'DNF Notify';
+  src: url('../assets/official/launcher/FZLANTINGHEI-M-GBK-14DcdIHv.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --notify-ok: #50d266;
+  --notify-info: #31afd8;
+  --notify-warn: #fdb601;
+  --notify-err: #ed383f;
+}
+
+html,
+body,
+#root {
+  width: 380px;
+  height: 155px;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font-family: 'DNF Notify', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.notify-root {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 380px;
+  height: 155px;
+  padding: 20px 20px 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(24, 24, 27, 0.97), rgba(19, 19, 21, 0.99)),
+    radial-gradient(120% 90% at 0% 0%, rgba(237, 56, 63, 0.16), transparent 60%);
+  box-shadow: 4px 4px 16px #00000066;
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  animation: notify-in 180ms ease-out;
+}
+
+.notify-root.is-leaving {
+  animation: notify-out 160ms ease-in forwards;
+}
+
+.notify-root.is-ok {
+  border-color: rgba(80, 210, 102, 0.28);
+}
+
+.notify-root.is-warn {
+  border-color: rgba(253, 182, 1, 0.3);
+}
+
+.notify-root.is-err {
+  border-color: rgba(237, 56, 63, 0.34);
+}
+
+.notify-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 600;
+  color: #0e0e10;
+  background: var(--notify-info);
+}
+
+.is-ok .notify-dot {
+  background: var(--notify-ok);
+}
+
+.is-warn .notify-dot {
+  background: var(--notify-warn);
+}
+
+.is-err .notify-dot {
+  background: var(--notify-err);
+  color: #fff;
+}
+
+.notify-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.notify-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #f5f5f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notify-message {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b4b4bb;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notify-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8d8d94;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notify-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.notify-root {
+  position: relative;
+}
+
+@keyframes notify-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notify-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

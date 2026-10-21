@@ -29,6 +29,18 @@ pub struct SavedCredential {
     pub password: Zeroizing<String>,
 }
 
+pub fn platform_key(kind:&str,identifier:&str)->Option<String>{
+    use meow_launcher_core::platform_identity::{IdentifierType,validate_identifier};
+    let k=match kind{"auto"=>IdentifierType::Auto,"id"=>IdentifierType::Id,"uid"=>IdentifierType::Uid,"email"=>IdentifierType::Email,_=>return None};
+    let identifier=identifier.trim();validate_identifier(k,identifier).ok()?;
+    Some(format!("platform-v1|{kind}|{identifier}"))
+}
+pub fn platform_selector(key:&str)->Option<(&str,&str)>{
+    let mut parts=key.splitn(3,'|');if parts.next()?!="platform-v1"{return None;}
+    let kind=parts.next()?;let identifier=parts.next()?;
+    if platform_key(kind,identifier).as_deref()!=Some(key){return None;}Some((kind,identifier))
+}
+
 pub fn path(data_directory: &Path) -> PathBuf {
     data_directory.join(FILE_NAME)
 }
@@ -36,7 +48,7 @@ pub fn path(data_directory: &Path) -> PathBuf {
 /// 加密保存（先写临时文件再改名，避免中途断电留下半截密文）。
 pub fn save(data_directory: &Path, identifier: &str, password: &str) -> Result<(), String> {
     let identifier = identifier.trim();
-    if identifier.len() != 8 || identifier == "00000000" || !identifier.bytes().all(|b| b.is_ascii_digit()) {
+    if !(meow_launcher_core::platform_identity::uid(identifier) || platform_selector(identifier).is_some()) {
         return Err("账号为空，未保存密码。".into());
     }
     if password.is_empty() || password.chars().count() > 128 {
@@ -322,6 +334,36 @@ mod tests {
         assert!(load(&directory).is_none());
         clear(&directory).expect("clear is idempotent");
         let _ = std::fs::remove_dir_all(&directory);
+    }
+
+    #[test]
+    fn platform_selectors_preserve_login_type_and_never_match_legacy_uid() {
+        let id=platform_key("id","12345678").unwrap();
+        let uid=platform_key("uid","12345678").unwrap();
+        assert_ne!(id,uid);
+        assert_ne!(uid,"12345678");
+        assert_eq!(platform_selector(&id),Some(("id","12345678")));
+        assert!(platform_selector("12345678").is_none());
+        assert!(platform_key("nickname","PlayerOne").is_none());
+        assert!(platform_key("id","Player|One").is_none());
+        assert!(platform_key("uid","00000000").is_none());
+    }
+
+    #[test]
+    fn platform_password_roundtrip_overwrite_and_clear_are_encrypted() {
+        let directory=temp_directory("platform");
+        for (kind,identifier) in [("id","PlayerOne"),("uid","12345678"),("email","fixture@example.com"),("auto","PlayerTwo")] {
+            let key=platform_key(kind,identifier).unwrap();
+            save(&directory,&key,"fixture-local-only-secret").unwrap();
+            let raw=std::fs::read(path(&directory)).unwrap();
+            assert!(!raw.windows(25).any(|w|w==b"fixture-local-only-secret"));
+            let restored=load(&directory).unwrap();
+            assert_eq!(restored.identifier,key);
+            assert_eq!(restored.password.as_str(),"fixture-local-only-secret");
+        }
+        clear(&directory).unwrap();
+        assert!(load(&directory).is_none());
+        let _=std::fs::remove_dir_all(directory);
     }
 
     #[test]

@@ -1,0 +1,3683 @@
+/* ============================================================================
+ * official.css — official DNF launcher skin (P1 replica).
+ *
+ * Measurements come from the unpacked official renderer:
+ *   _source/official-launcher-1.0.0.34/readable/dist/main/renderer/assets/
+ *     index-sfv3_ks8.css  (login + window chrome, lines 129-731)
+ *   Login page DOM: index-UfOIYXJv.js lines 5228-5327
+ *
+ * COMPLIANCE (docs/05 §8): official artwork/fonts live under
+ * ui/src/assets/official/launcher for internal research only. A release build
+ * must replace them with self-owned or licensed art.
+ * ========================================================================== */
+
+@font-face {
+  font-family: 'DNF BOLD';
+  src: url('./assets/official/launcher/GILROY-BLACK-6-kSxqSYo8.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DNF Medium';
+  src: url('./assets/official/launcher/FZLTZCHJW-BvvE3hJz.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DNF Normal';
+  src: url('./assets/official/launcher/FZLANTINGHEI-M-GBK-14DcdIHv.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DNF Light';
+  src: url('./assets/official/launcher/FZLTXIHJW-CI3c3DJQ.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DNF Main';
+  src: url('./assets/official/launcher/ruiziruixiannufangheijian-BvFO9VVC.woff2') format('woff2');
+}
+
+/* ---------- window shell (official: 1600x910, transparent, radius 24) ------ */
+.ol-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0b0d12;
+  color: #fff;
+  font-family: 'DNF Normal', 'Microsoft YaHei UI', sans-serif;
+  user-select: none;
+}
+
+.ol-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: var(--ol-bg) center center / cover no-repeat;
+}
+
+.official-background-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.background-motion {
+  width: 35px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent center / contain no-repeat;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.background-motion.is-on { background-image: url('./assets/official/launcher/video-on-default-CnMr5wxg.png'); }
+.background-motion.is-on:hover { background-image: url('./assets/official/launcher/video-on-hover-CJI3xAKo.png'); }
+.background-motion.is-off { background-image: url('./assets/official/launcher/video-off-default-CM0SVISj.png'); }
+.background-motion.is-off:hover { background-image: url('./assets/official/launcher/video-off-hover-E8X4oSd2.png'); }
+.background-motion.in-lobby {
+  position: fixed;
+  top: 28px;
+  right: 340px;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+/* ---------- top bar: logo 218x88 @ (32,46); controls top 28 right 38 -------- */
+.ol-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 3;
+  -webkit-app-region: drag;
+}
+
+.ol-logo {
+  position: absolute;
+  left: 32px;
+  top: 46px;
+  width: 218px;
+  height: 88px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ol-window-controls {
+  position: absolute;
+  top: 28px;
+  right: 38px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  -webkit-app-region: no-drag;
+}
+
+.ol-window-controls .win-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ol-window-controls .win-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ol-window-controls .win-btn.is-service {
+  background: url('./assets/official/launcher/top-control-bar-service-Cc0jjLYV.png') center center / contain no-repeat;
+}
+
+.ol-window-controls .win-btn.is-service:hover {
+  background-image: url('./assets/official/launcher/top-control-bar-service-hover-C_Yy6YjK.png');
+  background-color: transparent;
+}
+
+.ol-window-controls .win-btn.is-min {
+  background: url('./assets/official/launcher/top-control-bar-minimize-icon-CMBTOMUL.png') center center / contain no-repeat;
+}
+
+.ol-window-controls .win-btn.is-min:hover {
+  background-image: url('./assets/official/launcher/top-control-bar-minimize-icon-hover-BI43ozIS.png');
+  background-color: transparent;
+}
+
+/* The login window-bar close button draws its X through the ::before glyph
+   (same crisp 14px cross as the lobby); keep the button background empty so the
+   two layers do not stack. */
+.ol-window-controls .win-btn.is-close {
+  background-image: none;
+  opacity: 1;
+}
+
+.ol-window-controls .win-btn.is-close::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px));
+  opacity: 0.88;
+}
+
+.ol-window-controls .win-btn.is-close:hover::before {
+  opacity: 1;
+}
+
+/* Official window-bar menu (`om`): 32x32 menu icon, top-bar-window-icon-menu*.png.
+   The icon carries the has-update dot only when an official update flag exists;
+   the demo has no update source, so the dot is intentionally absent. */
+.ol-window-controls .win-btn.is-menu {
+  position: relative;
+  background: url('./assets/official/launcher/top-bar-window-icon-menu-DqO8kcFp.png') center center / contain no-repeat;
+}
+
+.ol-window-controls .win-btn.is-menu:hover {
+  background-image: url('./assets/official/launcher/top-bar-window-icon-menu-hover-B0nMM565.png');
+  background-color: transparent;
+}
+
+/* The official logged-out title bar also carries the voice toggle before the
+   window-bar menu (`buttonVoice` + `inLoginPage`): 32x32, official
+   voice-on/off-default + hover png, click toggles mute. */
+.ol-window-controls .win-btn.is-voice {
+  background: url('./assets/official/launcher/voice-on-default-2GP73kua.png') center center / 32px 32px no-repeat;
+}
+
+.ol-window-controls .win-btn.is-voice.is-on:hover {
+  background-image: url('./assets/official/launcher/voice-on-hover-EV-7KrMb.png');
+  background-color: transparent;
+}
+
+.ol-window-controls .win-btn.is-voice.is-off {
+  background-image: url('./assets/official/launcher/voice-off-default-E7S7t4te.png');
+}
+
+.ol-window-controls .win-btn.is-voice.is-off:hover {
+  background-image: url('./assets/official/launcher/voice-off-hover-DzVFr2wM.png');
+  background-color: transparent;
+}
+
+/* antd Tooltip is-default: placement bottom, arrow false, mouseLeaveDelay 0.24. */
+.window-bar-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.window-bar-tooltip {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 184px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.078);
+  border-radius: 16px;
+  background: #131315b3;
+  backdrop-filter: blur(8px);
+  filter: drop-shadow(4px 4px 12px rgba(0, 0, 0, 0.3));
+  z-index: 40;
+  -webkit-app-region: no-drag;
+}
+
+.window-bar-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 10px 4px;
+  min-width: 168px;
+  list-style: none;
+}
+
+.window-bar-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 36px;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+
+.window-bar-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff9;
+  font-size: 14px;
+  line-height: 36px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.window-bar-item:hover {
+  background: #ffffff1a;
+  color: #fff;
+}
+
+.window-bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.window-bar-label.has-update::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e25124;
+}
+
+.window-bar-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+}
+
+/* ---------- 启动器修复（官方 Je modal 720x438 + 游戏中提示 464x256） ---------- */
+.repair-modal {
+  width: min(720px, 92vw);
+  height: 438px;
+  max-height: 86vh;
+}
+
+.repair-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.repair-start-text {
+  margin: 56px 0 0;
+  font-family: 'FZLanTingHei-B-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.repair-loading {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin-top: 40px;
+  background: url('./assets/official/launcher/global-loading-animate-CTm8zqWP.png') center center / contain no-repeat;
+}
+
+.repair-tip-modal {
+  width: min(464px, 86vw);
+  height: 256px;
+  max-height: 70vh;
+}
+
+.repair-tip-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.repair-tip-modal .quit-text {
+  margin-top: 20px;
+}
+
+
+/* ---------- sidebar: 436x560 @ top 175 / right 31 -------------------------- */
+.ol-sidebar {
+  position: fixed;
+  top: 175px;
+  right: 31px;
+  width: 436px;
+  height: 560px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background: #212121cc;
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(16px);
+  -webkit-app-region: no-drag;
+}
+
+.ol-sidebar-scroll {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* login method chooser (official loginTab*) */
+.ol-tab-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 92px;
+  box-sizing: border-box;
+}
+
+.ol-tab-logo {
+  width: 108px;
+  height: 66px;
+  background: url('./assets/brand/mrad-dnf-wordmark.png') center center / contain no-repeat;
+}
+
+.ol-tab-title {
+  margin: 14px 0 80px;
+  color: #ffffffb3;
+  font-size: 16px;
+}
+
+.ol-tab-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.ol-tab-button {
+  display: flex;
+  width: 372px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 44px;
+  background: #141414;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ol-tab-button:hover {
+  background: #000;
+}
+
+.ol-tab-button > span {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+.ol-tab-button .is-qq {
+  background-image: url('./assets/official/launcher/icon-login-tab-qq-BzjWgf3X.png');
+}
+
+.ol-tab-button .is-wechat {
+  background-image: url('./assets/official/launcher/icon-login-tab-wechat-BS5vMw6W.png');
+}
+
+/* content page (QQ / WeChat) */
+.ol-content-page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ol-select-box {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding-top: 37px;
+  margin-bottom: 30px;
+}
+
+.ol-select-icon {
+  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.ol-select-icon:hover {
+  opacity: 0.9;
+}
+
+.ol-select-icon.is-active {
+  opacity: 1;
+}
+
+.ol-select-icon.is-qq {
+  background-image: url('./assets/official/launcher/login-icon-qq-default-C_6SXjn_.png');
+}
+
+.ol-select-icon.is-qq.is-active {
+  background-image: url('./assets/official/launcher/login-icon-qq-active-BgGQHP68.png');
+}
+
+.ol-select-icon.is-wechat {
+  background-image: url('./assets/official/launcher/login-icon-wechat-default-Dm3xC5i5.png');
+}
+
+.ol-select-icon.is-wechat.is-active {
+  background-image: url('./assets/official/launcher/login-icon-wechat-active-DS94ztCV.png');
+}
+
+.ol-content-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  position: relative;
+  padding: 0 34px;
+  box-sizing: border-box;
+}
+
+.ol-content-title {
+  font-size: 16px;
+  color: #ffffffb3;
+  margin: 0 0 22px;
+}
+
+.ol-password-title {
+  margin: 0 0 16px;
+  color: #ffffffb3;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 400;
+}
+
+/* QQ password form */
+.ol-qq-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.ol-sidebar input.ol-input {
+  width: 100%;
+  height: 60px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #24212480;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.ol-sidebar input.ol-input::placeholder {
+  color: #ffffff4d;
+}
+
+.ol-sidebar input.ol-input:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.ol-sidebar input.ol-input:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: #ffffff0d;
+}
+
+.ol-form-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  color: #ffffffb3;
+  font-size: 13px;
+}
+
+.ol-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ol-check input {
+  accent-color: #ed383f;
+}
+
+.ol-link {
+  color: #31afd8;
+  cursor: pointer;
+}
+
+.ol-link:hover {
+  color: #3cbee9;
+}
+
+.ol-submit {
+  width: 100%;
+  height: 72px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 44px;
+  background: #ed383f;
+  color: #111;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ol-submit:hover {
+  background: #ff454b;
+}
+
+.ol-submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ol-fast-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 0 0;
+}
+
+.ol-fast-arrow {
+  width: 6px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.ol-fast-arrow.is-left {
+  background-image: url('./assets/official/launcher/login-icon-arrow-left-CUcUYBZb.png');
+}
+
+.ol-fast-arrow.is-right {
+  background-image: url('./assets/official/launcher/login-icon-arrow-right-D9JHxi2y.png');
+}
+
+.ol-fast-item {
+  width: 114px;
+  height: 114px;
+  position: relative;
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff73;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ol-fast-item:hover {
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffffb3;
+}
+
+/* WeChat QR */
+.ol-wechat-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.ol-qr {
+  width: 238px;
+  height: 284px;
+  border-radius: 12px;
+  background: #ffffff14 url('./assets/official/launcher/login-icon-qrcode-5EUQqxwm.png') center center / 120px 120px no-repeat;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 22px;
+  box-sizing: border-box;
+  color: #ffffff8c;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ol-qr:hover {
+  background-color: #ffffff1f;
+}
+
+.ol-wechat-tip {
+  margin: 14px 0 0;
+  color: #ffffffb3;
+  font-size: 14px;
+}
+
+.ol-wechat-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.ol-ghost {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #ffffffb3;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ol-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* agreement text (official .agreementText 0Gbz / .agreement-text) */
+.ol-agreement {
+  width: 100%;
+  padding: 18px 34px 0;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.ol-agreement .ol-check {
+  opacity: 0.8;
+}
+
+/* official age / health box (`.ageContentBox`: display flex, gap 10,
+   position fixed left 37 bottom 37). The icon is the official CADPA 16+ badge
+   (`login-icon-age-16-Pp6KCXxY.png`, 34x48 on the login page); the tips column
+   is the server-provided `gameCopyrightTips` (12px #ffffffb3). */
+.ol-age-box {
+  position: fixed;
+  left: 37px;
+  bottom: 37px;
+  z-index: 6;
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  pointer-events: none;
+}
+
+.ol-age-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 48px;
+  cursor: pointer;
+  pointer-events: auto;
+  background: url('./assets/official/launcher/login-icon-age-16-Pp6KCXxY.png') center center / contain no-repeat;
+}
+
+.ol-age-text {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: #ffffffb3;
+  line-height: 18px;
+  letter-spacing: 0.4px;
+  white-space: pre-wrap;
+}
+
+/* demo-mode hint (not part of the official skin) */
+.ol-demo-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #00000059;
+  color: #ffffff73;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+}
+
+/* fade in when the sidebar mode changes */
+.ol-fade {
+  animation: ol-fade-in 0.18s ease-out both;
+}
+
+@keyframes ol-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   P1 大厅（lobby）：按官方 index-sfv3_ks8.css 的数值复刻
+   - 顶栏 Logo 218×88 @ (32,46)，窗口按钮 32×32 gap 24 @ top 28 / right 38
+   - 左下公告面板 480×180 @ left 32 / bottom 54，下缘圆角 24，渐变 + bg-news
+   - 右下开始按钮 280×80 / radius 44 / #ed383f，按钮底图 719×257
+   ========================================================================== */
+
+.stage {
+  position: static;
+}
+
+/* ---- 主背景：官方 bg-default 全屏 ---- */
+.shell-bg {
+  background-size: cover;
+  background-position: center center;
+  transform: none;
+}
+
+/* The seasonal artwork already contains the full frame and lighting. */
+.shell-bg::after {
+  content: none;
+}
+
+/* Technical paths/versions belong in the existing game settings menu. The
+   official resting lobby has no extra debug rows or empty progress track. */
+.launch-block .version-card,
+.launch-block .launch-state:not(.is-installing),
+.launch-block .progress[hidden] {
+  display: none;
+}
+
+/* ---- 右下角按钮底图（官方 .buttonBottomRightBg：719×257，右下角） ---- */
+.lobby-bg {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 719px;
+  height: 257px;
+  background: url('./assets/official/launcher/button-bottom-right-bg-C_bPzHtD.png') no-repeat center center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 0 0 24px;
+}
+
+/* ---- 桌宠入口（官方 .buttonPartner：132×132, right 0 / top 260, z-index 10；
+       2D 桌宠图来自实机 app.asar.unpacked/unpack，ready 状态 264×264） ---- */
+.partner-pet {
+  position: fixed;
+  right: 0;
+  top: 260px;
+  z-index: 10;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.partner-pet img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---- 顶栏：Logo 与窗口按钮按官方坐标 ---- */
+.topbar {
+  position: static;
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+
+.brand {
+  position: fixed;
+  left: 32px;
+  top: 46px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  z-index: 11;
+  pointer-events: auto;
+}
+
+.brand-logo {
+  width: 218px;
+  height: 88px;
+  object-fit: contain;
+}
+
+/* Official `.topBarLogo.showCollection { left: 160px }`: while the 96px
+   collection rail is expanded the lobby logo moves right by the rail width. */
+.brand.is-shifted {
+  left: 160px;
+}
+
+/* ---- 左侧收藏栏：官方 .collectionBox（96 宽 / radius 24 / #212121cc / blur 8） ---- */
+.collection-rail {
+  position: fixed;
+  left: 0;
+  top: 32px;
+  bottom: 32px;
+  width: 96px;
+  display: flex;
+  padding: 8px 0;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1019607843);
+  background: #212121cc;
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+.collection-rail:not(.is-expanded) {
+  display: none;
+}
+
+/* Official `.collectionContent`: DNF header icon 72.786×65.685 on top, then the
+   account's saved 60px round characters (server data; the demo ships one). */
+.collection-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  overflow: visible;
+}
+
+.collection-header-icon {
+  width: 72.786px;
+  height: 65.685px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.collection-items {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.collection-item {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.collection-item-avatar {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-color: #2a2a2e;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.collection-item:hover .collection-item-avatar {
+  border-color: #ff4c4ce6;
+  box-shadow: 0 0 0 1px #ff4c4c66;
+}
+
+/* Official thin-client/`isActive` item keeps a gold 2px ring in the seasonal
+   theme (`.gameItemIcon` hover #fdb601e6). */
+.collection-item.is-active .collection-item-avatar {
+  border-color: #fdb601e6;
+}
+
+/* Official `.buttonCollectionFoldBox` / `.buttonCollectionFold`: 40×40 fold
+   arrow, 48% opacity, hover 100%. */
+.collection-fold {
+  position: fixed;
+  left: 32px;
+  bottom: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: url('./assets/official/launcher/icon-collection-fold-arrow-B2etp9TQ.png') center center / 17.5px 12px
+    no-repeat;
+  opacity: 0.48;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  z-index: 21;
+}
+
+.collection-fold:hover {
+  opacity: 1;
+}
+
+.collection-fold.is-expanded {
+  transform: scaleX(-1);
+}
+
+.topbar-pill {
+  display: none;
+}
+
+.topbar-spacer {
+  display: none;
+}
+
+.server-select {
+  position: fixed;
+  top: 34px;
+  right: 206px;
+  z-index: 11;
+  pointer-events: auto;
+}
+
+.topbar > .bar-btn {
+  display: none;
+}
+
+.win-controls {
+  position: fixed;
+  top: 28px;
+  right: 38px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 11;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+/* Official `.buttonVoice` (32×32) + `.voiceSlider` (148px) popover: the speaker
+   sits left of the account wrapper; clicking toggles mute and reveals the
+   ant-slider volume track. Assets are the official on/off + hover PNGs. */
+.voice-control {
+  position: fixed;
+  top: 28px;
+  right: 394px;
+  z-index: 40;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+.button-voice {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent url('./assets/official/launcher/voice-on-default-2GP73kua.png') center center / contain no-repeat;
+  cursor: pointer;
+  transition: background-image 0.2s ease;
+}
+
+.button-voice.is-on:hover {
+  background-image: url('./assets/official/launcher/voice-on-hover-EV-7KrMb.png');
+}
+
+.button-voice.is-off {
+  background-image: url('./assets/official/launcher/voice-off-default-E7S7t4te.png');
+}
+
+.button-voice.is-off:hover {
+  background-image: url('./assets/official/launcher/voice-off-hover-DzVFr2wM.png');
+}
+
+.voice-slider {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 148px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.078);
+  background: rgba(19, 19, 21, 0.7);
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(8px);
+}
+
+.voice-slider input[type='range'] {
+  width: 104px;
+  min-width: 0;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 4px;
+  background: #a7a1ab4d;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Bridge the space below the speaker so moving into the slider never closes it. */
+.voice-slider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+.voice-volume-value { width: 32px; color: #fff; font-size: 12px; text-align: right; }
+
+.voice-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 6px;
+  height: 12px;
+  border-radius: 1px;
+  background: #fff;
+  box-shadow: none;
+}
+
+/* Official `.line`: 2x28 divider between the account dropdown and the service
+   icon inside `.windowButtonWrapper`. */
+.topbar-line {
+  display: inline-flex;
+  width: 2px;
+  height: 28px;
+  background: #ffffff80;
+}
+
+.win-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  cursor: pointer;
+  font-size: 0;
+  color: transparent;
+}
+
+.win-btn.is-service {
+  background-image: url('./assets/official/launcher/top-control-bar-service-Cc0jjLYV.png');
+}
+
+.win-btn.is-service:hover {
+  background-image: url('./assets/official/launcher/top-control-bar-service-hover-C_Yy6YjK.png');
+}
+
+.win-btn.is-min {
+  background-image: url('./assets/official/launcher/top-control-bar-minimize-icon-CMBTOMUL.png');
+}
+
+.win-btn.is-min:hover {
+  background-image: url('./assets/official/launcher/top-control-bar-minimize-icon-hover-BI43ozIS.png');
+}
+
+.win-btn.is-close {
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px));
+  background-size: 14px 14px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.88;
+}
+
+.win-btn.is-close:hover {
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(-45deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px));
+  opacity: 1;
+}
+
+/* Use the real window-close artwork, rather than the earlier drawn 14px X. */
+.win-btn.is-close,
+.win-btn.is-close:hover,
+.ol-window-controls .win-btn.is-close,
+.ol-window-controls .win-btn.is-close:hover {
+  background: transparent url('./assets/official/launcher/top-control-bar-close-icon-hover-C9iwHnnv.png') center / 32px 32px no-repeat;
+}
+.ol-window-controls .win-btn.is-close::before { content: none; }
+
+/* ---- 左下公告区：官方 .operations 480 宽（轮播 480×244 + newsTabs 480×180） ---- */
+.news-operations {
+  position: fixed;
+  left: 32px;
+  bottom: 54px;
+  width: 480px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  transition: left 0.2s ease;
+}
+
+/* Official `.operations.showCollection { left: 160px }` while the 96px
+   collection rail is expanded. */
+.news-operations.show-collection {
+  left: 160px;
+}
+
+/* Official `.carouselContainer`: 480×244 (banner 480×224 + dots overlap). */
+.news-carousel {
+  position: relative;
+  width: 480px;
+  height: 244px;
+  flex-shrink: 0;
+}
+
+/* Official `.bannerWrapper`: 100%×224 pinned to the bottom of the container. */
+.banner-wrapper {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 224px;
+  overflow: hidden;
+}
+
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background-color: transparent;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.banner-slide.active {
+  opacity: 1;
+}
+
+/* Official `.arrowButton`: 32×32 arrows at left/right 8, hover-only. */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 32px 32px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-image 0.2s ease;
+  z-index: 10;
+}
+
+.banner-wrapper:hover .carousel-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.carousel-arrow.is-left {
+  left: 8px;
+  background-image: url('./assets/official/launcher/icon-carousel-arrow-left-Bz2MzoCr.svg');
+}
+
+.carousel-arrow.is-left:hover {
+  background-image: url('./assets/official/launcher/icon-carousel-arrow-left-hover-eNVDNHkx.svg');
+}
+
+.carousel-arrow.is-right {
+  right: 8px;
+  background-image: url('./assets/official/launcher/icon-carousel-arrow-right-DQa18oSe.svg');
+}
+
+.carousel-arrow.is-right:hover {
+  background-image: url('./assets/official/launcher/icon-carousel-arrow-right-hover-BgYn0Rd2.svg');
+}
+
+/* Official `.dotsWrapper` / `.dot` / `.dotActive`: 6px dots, active 16px pill. */
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff6;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  background-color: #ffffffb3;
+}
+
+.carousel-dot.active {
+  width: 16px;
+  border-radius: 3px;
+  background-color: #fff;
+}
+
+.news-panel {
+  position: relative;
+  width: 480px;
+  height: 180px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #131315b3 69.72%, #51515cb3 122.22%);
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(8px);
+}
+
+.news-panel::before {
+  content: ' ';
+  position: absolute;
+  inset: 0;
+  background-image: url('./assets/official/launcher/bg-news-DJGUAJ_B.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.news-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.news-head {
+  flex: none;
+  height: 48px;
+  backdrop-filter: blur(20px);
+}
+
+/* Official ant-tabs nav: 4 tabs (综合/新闻/公告/活动), 14px, active white with a
+   3px #ed383f ink bar 4px above the panel edge (`ant-tabs-ink-bar`). */
+.news-tabs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 48px;
+  margin: 0 20px;
+}
+
+.news-tab {
+  position: relative;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #ffffff80;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.news-tab:hover {
+  color: #fffc;
+}
+
+.news-tab.active {
+  color: #fff;
+  background: transparent;
+  font-weight: 400;
+}
+
+.news-tab.active::after {
+  content: ' ';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background-color: #ed383f;
+}
+
+.news-list {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 16px 24px 0 32px;
+  overflow: hidden;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.news-item .tag {
+  display: none;
+}
+
+.news-item .title {
+  flex: 1;
+  font-size: 14px;
+  color: #fff;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.news-item:hover .title {
+  opacity: 1;
+}
+
+.news-item .new {
+  display: none;
+}
+
+.news-item .news-time {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #fff;
+  opacity: 0.4;
+}
+
+.news-foot {
+  display: none;
+}
+
+/* ---- 右下开始区：官方 .buttonBottomRight（right 32 / bottom 32） ---- */
+.launch-block {
+  position: fixed;
+  right: 108px;
+  bottom: 32px;
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 0;
+  z-index: 12;
+}
+
+.version-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.version-card .v-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #d7c493;
+}
+
+.version-card .v-meta {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.version-card .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #31afd8;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.version-card .link:hover {
+  color: #3cbee9;
+}
+
+.launch-state {
+  width: 100%;
+  text-align: right;
+  font-size: 12px;
+  color: #d7c493;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-btn-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Official bottom row left slot: the 区服选择 pill (48px tall, radius 24,
+   translucent #131315). With a maple selected it renders the `Lt` status dot +
+   server name, otherwise the default label; clicking opens the official
+   880x660 区服选择 dialog (`.rsm-*` below). */
+.server-pick-wrap {
+  position: relative;
+  z-index: 20;
+}
+
+.server-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.078);
+  background: rgba(19, 19, 21, 0.7);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease;
+}
+
+.server-pick:hover {
+  background: rgba(19, 19, 21, 0.85);
+}
+
+/* Official `Lt` status dot (`btnSltServer:before`, 6x6 radius 99). */
+.server-pick-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  flex: 0 0 auto;
+}
+
+.server-pick-dot.is-smooth {
+  background: #7aff2b;
+}
+
+.server-pick-dot.is-busy {
+  background: #f29039;
+}
+
+.server-pick-dot.is-full {
+  background: #e5404f;
+}
+
+.server-pick-dot.is-maintained {
+  background: #aaa;
+}
+
+/* Official 区服选择 dialog (`Fh`, index-kfNzPbLj.js @≈283214) rendered with the
+   antd `.modalCustom` skin from index-Csj5QYKI.css: 880x660, 27px radius,
+   #131315f7 body, 79px #0000004d header, 24px/2px title, 32x32 PNG close,
+   60px radio rows with the four `Lt` status pills. */
+.rsm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.rsm-modal {
+  display: flex;
+  flex-direction: column;
+  width: 880px;
+  height: 660px;
+  border-radius: 27px;
+  background: #131315f7;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: rsmZoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rsmZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.rsm-head {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 79px;
+  border-radius: 27px 27px 0 0;
+  background: #0000004d;
+}
+
+.rsm-title {
+  margin: 0 0 -2px;
+  color: #fff;
+  font-family: 'DNF Medium', 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.rsm-close {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.rsm-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 8px 32px 24px;
+  overflow-y: auto;
+}
+
+.rsm-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.rsm-body::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #fff3;
+}
+
+.rsm-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rsm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+}
+
+.rsm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+}
+
+.rsm-pill:before {
+  content: '';
+  display: inline-flex;
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+}
+
+.rsm-pill.is-smooth:before {
+  background-color: #7aff2b;
+}
+
+.rsm-pill.is-busy:before {
+  background-color: #f29039;
+}
+
+.rsm-pill.is-full:before {
+  background-color: #e5404f;
+}
+
+.rsm-pill.is-maintained:before {
+  background-color: #aaa;
+}
+
+.rsm-pill-text {
+  color: #d7c493;
+  font-size: 20px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rsm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.rsm-section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: #ffffffb3;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rsm-section-title .title-text {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rsm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.rsm-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #ffffff0d;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rsm-item:hover {
+  background: #ffffff1a;
+}
+
+.rsm-item.is-checked {
+  border-color: #ed383f;
+  background: #ed383f1a;
+  cursor: default;
+}
+
+.rsm-zone-text {
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.rsm-item-tip {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  padding: 0 6px;
+  background: #7e95d7;
+  color: #fff;
+  font-size: 12px;
+}
+
+.rsm-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 0 46px;
+}
+
+.rsm-btn {
+  min-width: 200px;
+  height: 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.rsm-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rsm-btn.is-primary {
+  border-color: #ed383f;
+  background: #ed383f;
+  color: #010101;
+}
+
+.rsm-btn.is-primary:hover {
+  background: #e23a3a;
+}
+
+.launch-btn {
+  position: relative;
+  width: 280px;
+  height: 80px;
+  border: 0;
+  border-radius: 44px;
+  /* Gold primary skin of the live 1.0.0.34 client (user feedback round 4):
+     flat #fdb630 pill with a black label, see docs/36. */
+  background-color: #fdb630;
+  background-image: none;
+  text-shadow: none;
+  font-weight: 500;
+  transform: none;
+  filter: none;
+  background-size: auto;
+  color: #131315;
+  font-family: 'DNF Medium', 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 28px;
+  box-shadow: 0 6px 4px #0000004d;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+}
+
+.launch-btn:hover {
+  background-color: #141414;
+  color: #fdb630;
+  transform: none;
+  filter: none;
+}
+
+.launch-btn[disabled],
+.launch-btn[disabled]:hover {
+  background-color: #323234;
+  color: #dddddd80;
+  cursor: default;
+}
+
+.game-button-wrapper {
+  position: relative;
+  width: 280px;
+  height: 80px;
+}
+
+/* Official .iconFront: 32x32 game pad at left 24 inside the 280x80 pill. */
+.game-icon-front {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-50%);
+  background: url('./assets/official/launcher/icon-game-fronted-DrGLaC2s.png') center center / contain no-repeat;
+  transition: background-image 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+.game-button-wrapper:hover .game-icon-front {
+  background-image: url('./assets/official/launcher/icon-game-fronted-hover-CF0VvIla.png');
+}
+
+.launch-btn.is-disabled .game-icon-front {
+  opacity: 0.5;
+}
+
+/* Official .gameButtonSettingIcon: 26x24 gear pinned to right 26. On the gold
+   primary pill the official client renders it black, so the grey/red official
+   assets are flattened with a colour matrix (docs/36). */
+.game-setting-btn {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 26px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: url('./assets/official/launcher/game-button-setting-grey-iWjqEZlU.png') center center / contain no-repeat;
+  transform: translateY(-50%);
+  filter: brightness(0) saturate(0);
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+.game-button-wrapper:hover .game-setting-btn {
+  background-image: url('./assets/official/launcher/game-button-setting-DfbZrkNU.png');
+  opacity: 1;
+}
+
+/* Preserve the official light hover icon on the dark primary hover surface. */
+.game-button-wrapper:hover .game-setting-btn,
+.game-setting-btn:hover {
+  filter: none;
+}
+
+.launch-btn.is-transferring,
+.launch-btn.is-transferring:hover {
+  background: #323234;
+  color: #ddd;
+  padding-left: 32px;
+}
+.launch-btn.is-transferring ~ .game-setting-btn { filter: brightness(0) invert(1); }
+.game-download-ring {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: conic-gradient(#ddd var(--download-percent), #ffffff33 0);
+  display: grid;
+  place-items: center;
+}
+.game-download-ring::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: #323234;
+}
+.game-download-percent {
+  position: relative;
+  color: #ddd;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.game-download-control {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: url('./assets/official/launcher/icon-circle-progress-pause-D4QT3PU7.png') center / 11px 13px no-repeat;
+}
+.game-download-ring.is-paused .game-download-control {
+  opacity: 1;
+  background-image: url('./assets/official/launcher/icon-circle-progress-play-BIHudcZH.png');
+  background-size: 12px 15px;
+}
+.launch-btn:hover .game-download-control { opacity: 1; }
+.launch-btn:hover .game-download-percent,
+.game-download-ring.is-paused .game-download-percent { opacity: 0; }
+
+.game-setting-btn:hover {
+  background-image: url('./assets/official/launcher/game-button-setting-DfbZrkNU.png') !important;
+  opacity: 1;
+}
+
+/* Official `gameSettingTooltip`: 280px popover, game info card + setting list. */
+.game-setting-menu {
+  position: absolute;
+  right: 0;
+  bottom: 92px;
+  width: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(19, 19, 21, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.078);
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(8px);
+  z-index: 30;
+}
+
+.game-info {
+  padding: 14px 24px;
+  background: rgba(19, 19, 21, 0.6);
+}
+
+.game-name {
+  font-size: 14px;
+  color: #fff;
+}
+
+.game-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 24px;
+}
+
+.version-info {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.version-update {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.version-dot {
+  width: 24px;
+  height: 24px;
+  background: center center / contain no-repeat;
+}
+
+.version-update.is-update .version-dot {
+  background-image: url('./assets/official/launcher/icon-update-DWwagdGT.png');
+}
+
+.version-update.is-no_update .version-dot {
+  background-image: url('./assets/official/launcher/icon-no-update-DjO--FDv.png');
+}
+
+.version-update.is-update_check .version-dot {
+  background-image: url('./assets/official/launcher/icon-checking-CpdZ2fD0.png');
+}
+
+.version-update-text {
+  font-size: 12px;
+}
+
+.version-update.is-update .version-update-text {
+  color: #4fe197;
+}
+
+.version-update.is-no_update .version-update-text {
+  color: #3eadf7;
+}
+
+.version-update.is-update_check .version-update-text {
+  color: #fbda9f;
+}
+
+.game-setting-list {
+  padding: 8px 12px;
+}
+
+.game-setting-item {
+  display: block;
+  width: 100%;
+  padding: 6px 8px 6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 24px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game-setting-item:hover {
+  color: #fff;
+  background: #ffffff1a;
+}
+
+.game-setting-item.has-border {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.game-setting-item.has-border::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -8px;
+  height: 1px;
+  background: #ffffff1a;
+}
+
+.client-download-progress {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.client-download-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #ffffffb2;
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.launch-block .client-download-progress .progress {
+  width: 280px;
+  height: 6px;
+  border-radius: 3px;
+  background: #212121;
+  overflow: hidden;
+}
+
+.client-download-progress .progress > i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #1fa7de 0%, #80d0c7 30%, #bede1f 50%, #ed383f 100%);
+  transition: width 0.25s ease-out;
+}
+
+.install-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.install-actions.secondary {
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.install-actions .btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 44px;
+  border: 1px solid #ffffff33;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.install-actions .btn:hover {
+  background: #ffffff14;
+}
+
+.install-actions .btn.ghost {
+  border-color: #ffffff26;
+  color: #ffffffd9;
+}
+
+/* ---- 底栏：官方大厅底部没有独立工具栏，这里缩成一行小字 ---- */
+.bottom-bar {
+  position: fixed;
+  left: 32px;
+  bottom: 12px;
+  right: auto;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  z-index: 11;
+}
+
+.bar-btn {
+  border: 0;
+  background: none;
+  color: #ffffff99;
+  font-size: 12.5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bar-btn:hover {
+  color: #fff;
+}
+
+.bottom-bar .build {
+  margin-left: 8px;
+  color: #ffffff59;
+  font-size: 12px;
+}
+
+/* Official lobby account wrapper + `loginfoMenu` dropdown.
+   Measured from the official renderer CSS: menu width 184px, 58px avatar header,
+   36px rows (12px horizontal inset, 8px radius), 16x16 item icons, 152px divider. */
+.topbar-user {
+  position: fixed;
+  top: 20px;
+  right: 230px;
+  z-index: 40;
+}
+
+.lobby-top-controls {
+  position: fixed;
+  top: 28px;
+  right: 38px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 40;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+.lobby-background-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.lobby-top-controls .voice-control,
+.lobby-top-controls .background-motion.in-lobby,
+.lobby-top-controls .topbar-user,
+.lobby-top-controls .win-controls {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin: 0;
+  flex-shrink: 0;
+}
+.lobby-top-controls .win-controls { gap: 24px; }
+.lobby-top-controls .topbar-user-name { display: block; }
+.lobby-top-controls .login-avatar { flex-shrink: 0; }
+
+.topbar-account {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar-user-name-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-avatar-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  vertical-align: middle;
+  -webkit-app-region: no-drag;
+}
+
+.login-avatar {
+  position: relative;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2.5px solid #cdd3d3;
+  background-color: #d9d9d9;
+}
+
+.login-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-avatar.is-small {
+  width: 33px;
+  height: 33px;
+}
+
+.login-avatar-icon {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.login-avatar-icon.is-qq {
+  background-color: #12b7f5;
+  background-size: 7px 8px;
+}
+
+.login-avatar-icon.is-wechat {
+  background-color: #28c044;
+  background-size: 8px 8px;
+}
+
+.topbar-user-name-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topbar-user-name {
+  max-width: 80px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: 'FZLanTingHei-B-GBK', sans-serif;
+  font-size: 16px;
+  line-height: 1.22;
+  color: #fff;
+  text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.4);
+}
+
+.topbar-platform-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.topbar-platform-icon.is-qq {
+  background-color: #12b7f5;
+  background-size: 9px 10px;
+}
+
+.topbar-platform-icon.is-wechat {
+  background-color: #28c044;
+  background-size: 10px 10px;
+}
+
+.loginfo-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: 184px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #131315b3;
+  box-shadow: 4px 4px 12px #0000004d;
+  backdrop-filter: blur(16px);
+}
+
+.menu-avatar-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 58px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  background: #1313154d;
+  backdrop-filter: blur(20px);
+}
+
+.menu-avatar-name {
+  max-width: 116px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.14;
+  color: #a7a1ab;
+}
+
+.menu-list-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+
+.menu-icon-text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 24px);
+  height: 36px;
+  margin: 0 12px;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.menu-icon-text:hover {
+  opacity: 1;
+  background: #ffffff1a;
+}
+
+.menu-icon-text.has-update::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e2163b;
+}
+
+.menu-item-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.menu-item-text {
+  display: flex;
+  overflow: hidden;
+  font-family: 'FZLanTingHei-L-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.menu-divider {
+  width: 152px;
+  height: 1px;
+  margin: 0 auto;
+  background: #ffffff1a;
+}
+
+
+/* Official main-window quit confirmation (antd confirm, 720x438, dark theme). */
+.quit-modal {
+  width: min(720px, 92vw);
+  height: 438px;
+  max-height: 82vh;
+}
+
+.quit-text {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e6e6e8;
+  white-space: pre-line;
+}
+
+.quit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* ---------- 官方登录前协议确认（antd confirm 640x400，登录提示） ---------- */
+.agreement-modal {
+  width: min(640px, 92vw);
+  height: 400px;
+  max-height: 86vh;
+}
+
+.agreement-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.agreement-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 26px 0 0;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c9c9cf;
+}
+
+.agreement-link {
+  color: #ffd15c;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.agreement-link:hover {
+  text-decoration: underline;
+}
+
+.agreement-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+/* Official confirm buttons carry fixed 200px width (buttonConfirmWidth/buttonCancelWidth). */
+.modal .btn.primary {
+  background: #ed383f;
+  border-color: #ed383f;
+  color: #010101;
+}
+.modal .btn.primary:hover { background: #ff454b; border-color: #ff454b; }
+.game-modal-actions .btn:not(.primary),
+.modal-footer .btn:not(.primary),
+.agreement-actions .btn:not(.primary),
+.resolution-actions .btn:not(.primary) {
+  background: #d9d9d9;
+  border-color: #ffffffb3;
+  color: #010101;
+}
+.game-modal-actions .btn:not(.primary):hover,
+.modal-footer .btn:not(.primary):hover,
+.agreement-actions .btn:not(.primary):hover,
+.resolution-actions .btn:not(.primary):hover { background: #f0f0f0; }
+.modal .modal-head .x {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0;
+  background: transparent url('./assets/official/launcher/icon-modal-close-B4zs6XWm.png') center / 32px 32px no-repeat;
+}
+.modal .modal-head .x:hover {
+  background-image: url('./assets/official/launcher/icon-modal-close-hover-OaVfPfMh.png');
+}
+.agreement-actions .btn {
+  width: 200px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+/* ---------- 官方分辨率调整提醒（custom modal 720x438；两态共用外壳） ---------- */
+.resolution-modal {
+  width: min(720px, 92vw);
+  height: 438px;
+  max-height: 86vh;
+}
+
+.resolution-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.resolution-content {
+  margin-top: 26px;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #e6e6e8;
+}
+
+.resolution-line {
+  white-space: nowrap;
+}
+
+.resolution-tip {
+  margin-top: 18px;
+  color: #9aa0a6;
+  font-size: 13px;
+}
+
+.resolution-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.resolution-actions .btn {
+  width: 200px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+/* ---------- 官方大厅工具箱（toolboxWrapper；官方 index-sfv3_ks8.css 实测值） ---------- */
+.toolbox-wrapper {
+  position: fixed;
+  right: 32px;
+  bottom: 40px;
+  z-index: 12;
+}
+
+.toolbox-button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(33, 33, 33, 0.8);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.toolbox-button:hover,
+.toolbox-button.is-active {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(50, 50, 50, 0.9);
+}
+
+.toolbox-icon {
+  display: block;
+  width: 31px;
+  height: 25px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  object-fit: contain;
+  flex: 0 0 25px;
+}
+
+.toolbox-label {
+  color: #fff;
+  font-family: 'FZLanTingHei-M-GBK', sans-serif;
+  font-size: 10px;
+  line-height: 1.14;
+  opacity: 0.7;
+}
+
+.toolbox-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 3;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d4f;
+}
+
+.toolbox-panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 448px;
+  min-height: 372px;
+  max-height: 580px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(19, 19, 21, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3);
+  animation: toolbox-menu-fade-in 0.2s ease;
+}
+
+.toolbox-panel.is-customize {
+  height: 580px;
+}
+
+@keyframes toolbox-menu-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toolbox-resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.toolbox-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 32px;
+  height: 3px;
+  margin-left: -16px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.toolbox-resize-handle:hover::after {
+  opacity: 1;
+}
+
+.toolbox-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.toolbox-panel-title {
+  color: #fff;
+  font-size: 18px;
+}
+
+.toolbox-customize-btn {
+  width: 74px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.toolbox-customize-btn:hover {
+  color: #fff;
+}
+
+.toolbox-panel-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 24px;
+  width: 414px;
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+.toolbox-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbox-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toolbox-section-title {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-left: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 18px;
+}
+
+.toolbox-section-title::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 0 2px 2px 0;
+  background: #ff4c4c;
+  box-shadow: 1px 0 6px rgba(242, 46, 36, 0.6);
+}
+
+.toolbox-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a7a1ab;
+  cursor: pointer;
+  transition: all 0.5s;
+}
+
+.toolbox-expand-btn:hover {
+  color: #dad9db;
+}
+
+.toolbox-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.toolbox-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(41, 45, 48, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toolbox-item:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toolbox-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.toolbox-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-image: var(--toolbox-custom-icon);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.toolbox-item-icon.is-placeholder {
+  border-radius: 4px;
+  background-color: #121212;
+}
+
+.toolbox-item-label {
+  max-width: 90%;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbox-item:hover .toolbox-item-label {
+  color: #fff;
+}
+
+.toolbox-new-badge,
+.toolbox-card-new-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+  width: 42px;
+  height: 18px;
+  border-radius: 20px;
+  background: rgba(80, 210, 102, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.toolbox-empty-state {
+  grid-column: 1 / -1;
+  padding: 12px 0;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.toolbox-customize-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.toolbox-customize-topbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbox-customize-back {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.toolbox-customize-back.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.toolbox-customize-title {
+  margin-top: 2px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.toolbox-subheader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -12px;
+}
+
+.toolbox-subheader-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbox-info-icon {
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+}
+
+.toolbox-hint-text {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.toolbox-subheader-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin-left: 12px;
+}
+
+.toolbox-sort-btn {
+  width: 74px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.toolbox-sort-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toolbox-sort-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.toolbox-sort-action-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.toolbox-sort-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toolbox-sort-action-btn.is-confirm {
+  border-color: #ff4d4f;
+  background: rgba(237, 56, 63, 0.1);
+  color: #fff;
+}
+
+.toolbox-sort-action-btn.is-confirm:hover {
+  background: rgba(237, 56, 63, 0.4);
+}
+
+.toolbox-customize-body {
+  flex: 1 1 auto;
+  width: 414px;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+.toolbox-customize-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  text-align: center;
+}
+
+.toolbox-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.toolbox-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(41, 45, 48, 0.6);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.toolbox-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.toolbox-card.is-sorting {
+  cursor: grab;
+}
+
+.toolbox-card.is-sorting:active {
+  cursor: grabbing;
+}
+
+.toolbox-card.is-dragging {
+  z-index: 10;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(41, 45, 48, 0.6);
+  box-shadow: 0 0 30px rgba(237, 56, 63, 0.4);
+}
+
+.toolbox-card.is-drag-over {
+  transform: scale(1.05);
+}
+
+.toolbox-sort-handle {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 14px;
+  height: 20px;
+  opacity: 0.8;
+}
+
+.toolbox-card-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+}
+
+.toolbox-card-check img {
+  width: 100%;
+  height: 100%;
+}
+
+.toolbox-card-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.toolbox-card-icon {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  margin-top: 4px;
+  background-image: var(--toolbox-card-icon);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.9;
+}
+
+.toolbox-card-label {
+  max-width: 90%;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolbox-card:hover .toolbox-card-label {
+  color: #fff;
+}
+
+.toolbox-customize-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  min-height: 48px;
+}
+
+.toolbox-save-btn,
+.toolbox-restore-btn {
+  width: 156px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.toolbox-save-btn {
+  border: none;
+  background: #ed383f;
+  color: #fff;
+}
+
+.toolbox-save-btn:hover {
+  background: #f15057;
+}
+
+.toolbox-restore-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+}
+
+.toolbox-restore-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 官方大厅游戏弹窗（`Je` / `_e.confirm` / `_e.info` 720x438 家族） ---------- */
+.game-modal {
+  width: min(720px, 92vw);
+  height: 438px;
+  max-height: 86vh;
+}
+
+.game-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.modal-title-extra {
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.game-modal-text {
+  margin-top: 26px;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #e6e6e8;
+  white-space: pre-line;
+}
+
+.game-modal-text.text-center {
+  text-align: center;
+}
+
+.game-modal-text.max-w-408 {
+  max-width: 408px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.game-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+.game-modal-actions .btn {
+  min-width: 200px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.locate-locating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.locate-loading {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #ffd15c;
+  animation: locate-spin 0.9s linear infinite;
+}
+
+@keyframes locate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 官方大厅「我已阅读并同意」协议条（`Nr` + .agreementText 352px 浮层） ---------- */
+.game-agreement {
+  position: absolute;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 352px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background-color: rgba(19, 19, 21, 0.698);
+  box-shadow: 4px 4px 12px #0000004d;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 20;
+}
+
+.game-agreement-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 16px;
+  margin-top: 3px;
+}
+
+.game-agreement-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #31afd8;
+  cursor: pointer;
+}
+
+/* 官方 `agreementTooltip`：协议未勾选时 antd Tooltip 常显，位于勾选框上方。 */
+.agreement-tooltip {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.078);
+  background: rgba(19, 19, 21, 0.7);
+  backdrop-filter: blur(8px);
+  filter: drop-shadow(4px 4px 12px rgba(0, 0, 0, 0.3));
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  color: #ffffffb3;
+  white-space: nowrap;
+}
+
+.game-agreement .agreement-text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: -3px 0 0;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  color: #ffffffb3;
+}
+
+.game-agreement .agreement-link {
+  color: #31afd8;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.game-agreement .agreement-link:hover {
+  color: #3cbee9;
+}
+
+/* ---------- 官方游戏错误弹窗（gameErrorModal contentWrapper） ---------- */
+.game-error-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 0 28px;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+  color: #e6e6e8;
+}
+
+.game-error-codeDesc {
+  white-space: pre-line;
+}
+
+.game-error-code {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+.game-error-solution {
+  color: #ffd15c;
+  font-size: 16px;
+}
+
+/* ---------- 官方更新弹窗家族（`up` / `hp` / `Sp` / `Pp`，round 22） ---------- */
+/* 官方自定义 footer（antd Modal footer 槽位）：两组 200x44 按钮居中贴底。 */
+.game-modal .modal-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 0 40px 40px;
+}
+
+.game-modal .modal-footer .btn {
+  min-width: 200px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.game-upgrade-modal .modal-body,
+.auto-update-modal .modal-body,
+.auto-predownload-modal .modal-body,
+.download-err-modal .modal-body {
+  justify-content: flex-start;
+}
+
+/* 官方 `up` contentWrapper：字号 20px、左右 10px、两段内容间距 40px；
+ * `.content` 限高 104px 并保留官方 pre-wrap 换行。 */
+.upgrade-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 8px 10px 0;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  color: #e6e6e8;
+}
+
+.upgrade-title {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.upgrade-value {
+  margin-top: 8px;
+}
+
+.upgrade-desc {
+  max-height: 104px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* 官方 `hp` / `Sp`：正文两行居中 + 「不再提醒」勾选。 */
+.auto-modal-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  text-align: center;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 18px;
+  line-height: 30px;
+  color: #e6e6e8;
+}
+
+.do-not-remind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+
+.do-not-remind input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #31afd8;
+  cursor: pointer;
+}
+
+/* 官方 `Pp` downloadErrGameRunning：正文 + 常显 tooltip + 可点击 action。 */
+.download-err-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 72px 0;
+  text-align: center;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  color: #e6e6e8;
+}
+
+.download-err-content .update-tooltip {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.download-err-content .update-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: #31afd8;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.download-err-content .update-btn:hover {
+  color: #3cbee9;
+}
+
+/* ---------- 官方安装位置弹窗（`ip` gamePathModal 720x438）与 SSD 提醒（600x323，round 23） ---------- */
+/* `ip` 正文：游戏版本下拉 + 资源包/解压空间 + 安装路径（修改路径 + SSD 标签）+
+ * 可用空间；底部 [已安装，定位路径][立即安装]。 */
+.game-path-modal .modal-body {
+  justify-content: space-between;
+}
+
+.path-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 6px 10px 0;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 16px;
+  color: #e6e6e8;
+}
+
+.path-version,
+.path-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.path-label {
+  white-space: nowrap;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.path-select,
+.path-input {
+  flex: 1;
+  height: 48px;
+  min-width: 0;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6e6e8;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.path-select:focus,
+.path-input:focus {
+  border-color: #31afd8;
+}
+
+.path-select:disabled {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.path-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.ssd-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(49, 175, 216, 0.5);
+  border-radius: 6px;
+  background: rgba(49, 175, 216, 0.18);
+  color: #31afd8;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: default;
+}
+
+.path-browse {
+  min-width: 112px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.disk-space {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.base-package-info {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.error-message {
+  font-size: 14px;
+  line-height: 22px;
+  color: #ff7875;
+}
+
+.disk-content {
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+
+/* 官方 ssdWarningModal：600x323，正文居中，括号内固盘根路径高亮。 */
+.game-modal.ssd-warning-modal {
+  width: min(600px, 92vw);
+  height: 323px;
+}
+
+.ssd-warning-modal .modal-body {
+  justify-content: center;
+  padding: 0 40px;
+  text-align: center;
+  font-family: 'FZLanTingHei-M-GBK', 'Microsoft YaHei', sans-serif;
+  font-size: 18px;
+  line-height: 30px;
+  color: #e6e6e8;
+}
+
+.ssd-root-path {
+  color: #31afd8;
+}
+
+/* Keep fixed-position modal backdrops inside the native window's rounded edge. */
+html, body { background: transparent; }
+#root { border-radius: 24px; clip-path: inset(0 round 24px); overflow: hidden; }
+.collection-game-entry { position: relative; --edition-color: #ffb923; }
+.edition-full .collection-game-entry { --edition-color: #f5323d; }
+.collection-game-entry::before { content: ''; position: absolute; left: -19px; top: 6px; width: 3px; height: 48px; border-radius: 2px; background: var(--edition-color); }
+.collection-game-entry .collection-item-avatar { border-color: var(--edition-color); }
+.collection-download-badge { position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border: 1px solid white; border-radius: 50%; background: #171717; color: white; font-size: 12px; line-height: 14px; }
+.collection-switch-tip { position: absolute; bottom: 82px; left: -2px; padding: 16px; width: 208px; border-radius: 18px; background: #491b1d; color: white; font-size: 14px; white-space: nowrap; pointer-events: none; }
+.collection-edition-menu { display: none; position: absolute; left: 76px; top: -12px; width: 208px; padding: 16px 20px; border-radius: 18px; background: #212121dd; backdrop-filter: blur(16px); color: white; font-size: 14px; box-shadow: 4px 4px 12px #0005; }
+.collection-edition-menu::before { content: ''; position: absolute; left: -20px; top: 0; bottom: 0; width: 20px; }
+.collection-game-entry:hover .collection-edition-menu, .collection-game-entry:focus-within .collection-edition-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.collection-edition-menu button { padding: 4px 8px; border: 0; border-radius: 6px; background: var(--edition-color); color: #111; cursor: pointer; }
+.edition-full .collection-edition-menu button { color: white; }
+.edition-full .launch-btn:not(.is-transferring) { background: #f5323d; }
+.edition-full .launch-btn:not(.is-transferring):hover { background: #ff454b; }
+.collection-game-entry .collection-item.is-active .collection-item-avatar,
+.collection-game-entry .collection-item:hover .collection-item-avatar { border-color: var(--edition-color); box-shadow: 0 0 10px color-mix(in srgb, var(--edition-color) 30%, transparent); }
+.snapshot-product-label { position: fixed; left: 160px; top: 145px; font-size: 12px; color: white; padding: 5px 10px; border-radius: 8px; background: #131315b3; z-index: 12; pointer-events: none; }
+.snapshot-preview-notice { position: fixed; left: 24px; bottom: 16px; max-width: calc(100vw - 48px); padding: 8px 12px; border-radius: 8px; color: #fff; background: #131315cc; font-size: 12px; z-index: 90; pointer-events: none; }
+/* Beta product lockup; MaxBrand and its edition rules remain independent. */
+.beta-brand { display: flex; align-items: center; gap: 8px; width: 284px; height: 88px; }
+.beta-brand-main { display: block; width: 210px; height: 88px; object-fit: contain; }
+.beta-brand-label { display: block; width: 66px; height: 33px; object-fit: contain; align-self: flex-end; margin-bottom: 10px; }

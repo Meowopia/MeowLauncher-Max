@@ -1,13 +1,15 @@
-# MeowLauncher Max
+# MeowLauncher Max / Tauri
 
-自定义版 Tauri 源码保留分支。作者：zkonikishi。
+作者：zkonikishi。此开发线仅归档至 Meowopia 的私有 MeowLauncher-Max 仓库。
 
-官网：https://mrad.meowopia.com
+当前唯一保留的启动器开发实现为 Tauri。`shared/official-ui/` 保存既有自研 React 外壳，`packages/launcher-core/src/launch_contract.rs` 和 `account_provider.rs` 保存同版本的共享准入合同；不再依赖旁边的 Beta/Electron、Beta/Tauri 开发目录。
 
-此分支保存 Rust / Tauri 自定义版代码及既有私有定制资料。与通用版 MeowLauncher Beta 的 Tauri 分支分别维护。当前导入的是开发源码快照，不代表新版本发布或真实客户端验收完成。
+先在 `shared/official-ui/` 安装 package-lock.json 对应的 npm 依赖，再执行 `node tools/build-official-ui.mjs` 生成前端。Rust 构建入口为 `apps/launcher/src-tauri`，使用 `MEOW_LAUNCHER_EDITION=meowopia-custom`。现有工作区还保留独立管理器，不代表本次归档修改或发布了管理器。
 
-本地源码及完整资源已独立备份，不得因新框架开发删除。历史归档位于 legacy/；本次源码导入不包含依赖缓存、编译产物、运行数据库、私钥和资源大文件。所需资源和版本配置须由本地完整备份补齐。
+游戏美术、字体、视频、受保护运行组件和用户数据不随源码上传；编译完整应用仍需提供有权使用、满足固定校验的本地资源。不得为缺失资源关闭校验。此限制与本机已有完整开发资源是两回事。
 
-今后版本命名：26.3-snapshot-1 → 26.3-pre-1 → 26.3-rc-1 → 26.3。
+2026-10-21 候选增量包括整画布分辨率缩放和原生退出诊断。缩放覆盖按实际宽高计算的 1080P 至 16K 及超宽屏；4K 原生窗口已测，其他极端分辨率为计算/隔离渲染验证。退出诊断源码已经 Rust 类型检查、9 项状态回归、43 项隔离界面检查及投影单测验证，尚未生成新的玩家 EXE 或公开更新。现有 snapshot-3 更新源没有替换同版本内容。
 
-`main` 为自定义版主线说明；`Tauri` 保留自定义实现；`tencent` 仅存腾讯官方启动器提取的静态参考代码，不等同原始完整源码，也不代表已兼容115US。多开保持暂停。
+普通场景同样存在的客户端 `0xC0000374` 堆损坏尚未解决。本源码归档不等于稳定可玩或完整进服验收。保留既有协议、认证、客户端/宿主固定校验和隔离边界，不在此收尾中增加新功能。
+
+历史共享来源声明保留在 `shared/BETA-SOURCE-NOTICE.txt`；第三方依赖遵循各自许可证。游戏及上游素材的权利不由此归档授予。

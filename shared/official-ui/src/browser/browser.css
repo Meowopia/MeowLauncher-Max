@@ -1,0 +1,341 @@
+/* Official Browser window styles — values measured from the official
+   `index-DDlKLidw.css` (toolbar/tabs/window buttons/loading/error states). */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.brw-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+/* ---- toolbar: official `.toolbar` 60px, #131315, 1px #2a3035 ------------- */
+.brw-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 60px;
+  flex: none;
+  padding: 0 16px;
+  background: #131315;
+  border-bottom: 1px solid #2a3035;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.brw-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.brw-group + .brw-group {
+  padding-left: 16px;
+  position: relative;
+}
+
+.brw-group + .brw-group::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---- toolbar buttons: official `.buttonIcon` 32x32, icons from official pngs */
+.brw-btn {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.96;
+  -webkit-app-region: no-drag;
+}
+
+.brw-btn:hover {
+  opacity: 1;
+}
+
+.brw-btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.brw-btn.is-back {
+  background-image: url('../assets/official/launcher/browser/icon-browser-arrow-left-Daft6U0g.png');
+}
+
+.brw-btn.is-back:not(.is-disabled):hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-arrow-left-hover-BgoCfvcJ.png');
+}
+
+.brw-btn.is-forward {
+  background-image: url('../assets/official/launcher/browser/icon-browser-arrow-right-Cp28W0YC.png');
+}
+
+.brw-btn.is-forward:not(.is-disabled):hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-arrow-right-hover-C-nH1GSV.png');
+}
+
+.brw-btn.is-reload {
+  background-image: url('../assets/official/launcher/browser/icon-browser-reload-DtLwyppp.png');
+}
+
+.brw-btn.is-reload:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-reload-hover-BIXEQ3p2.png');
+}
+
+.brw-btn.is-copy-link {
+  background-image: url('../assets/official/launcher/browser/icon-browser-copy-link-CMKyr2rQ.png');
+}
+
+.brw-btn.is-copy-link:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-copy-link-hover-BsoVXSDv.png');
+}
+
+.brw-btn.is-open-browser {
+  background-image: url('../assets/official/launcher/browser/icon-browser-open-browser-CyNtVzs3.png');
+}
+
+.brw-btn.is-open-browser:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-open-browser-hover-DJPFq_Bu.png');
+}
+
+.brw-btn.is-minimize {
+  background-image: url('../assets/official/launcher/browser/icon-browser-minimize-Cscc05sO.png');
+}
+
+.brw-btn.is-minimize:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-minimize-hover-juTIdfRF.png');
+}
+
+.brw-btn.is-maximize,
+.brw-btn.is-restore {
+  background-image: url('../assets/official/launcher/browser/icon-browser-maximize-b7dHZNVb.png');
+}
+
+.brw-btn.is-maximize:hover,
+.brw-btn.is-restore:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-maximize-hover-DG5BruAB.png');
+}
+
+.brw-btn.is-close {
+  background-image: url('../assets/official/launcher/browser/icon-browser-close-BE4ymhDP.png');
+}
+
+.brw-btn.is-close:hover {
+  background-image: url('../assets/official/launcher/browser/icon-browser-close-hover-Ba9IW6aP.png');
+}
+
+/* ---- editable-card tab strip: official `.browserTabs` -------------------- */
+.brw-tabs {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+
+.brw-tab {
+  flex: 1;
+  max-width: 238px;
+  min-width: 80px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  background: rgba(41, 45, 48, 0.7);
+  cursor: pointer;
+}
+
+.brw-tab:hover {
+  background: rgba(41, 45, 48, 0.9);
+}
+
+.brw-tab.is-active {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: #292d30;
+}
+
+.brw-tab-icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  vertical-align: middle;
+}
+
+.brw-tab-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brw-tab-label {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brw-tab-label span {
+  font-size: 12px;
+  color: #c6c6c6;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brw-tab.is-active .brw-tab-label span,
+.brw-tab:hover .brw-tab-label span {
+  color: #fff;
+}
+
+.brw-tab-close {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-image: url('../assets/official/launcher/browser/icon-browser-close-BE4ymhDP.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.8;
+  -webkit-app-region: no-drag;
+}
+
+.brw-tab-close:hover {
+  opacity: 1;
+}
+
+/* ---- content states: official `.browserContent` + loading/error ---------- */
+.brw-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #f5f5f5;
+}
+
+.brw-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brw-state.is-loading {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brw-state.is-error {
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brw-loading-icon {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  background: url('../assets/official/launcher/browser/icon-button-loading-Dklxwb9u.png') no-repeat center center;
+  background-size: contain;
+}
+
+.brw-error-icon {
+  display: inline-flex;
+  width: 60px;
+  height: 60px;
+  background-image: url('../assets/official/launcher/browser/icon-browser-error-COoZEgMD.png');
+  background-size: 12px 40px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-color: rgba(223, 223, 223, 0.8);
+  border-radius: 50%;
+}
+
+.brw-error-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.brw-error-title {
+  margin: 0;
+  color: #3f3e3e;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.brw-message-text {
+  margin: 0;
+  color: #879098;
+  font-size: 14px;
+}
+
+.brw-primary-btn {
+  min-width: 88px;
+  height: 32px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 4px;
+  background: #ed383f;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.brw-primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* ---- antd-message style toast for copy success / failure ---------------- */
+.brw-toast {
+  position: fixed;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 10;
+}
