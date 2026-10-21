@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "line": "26.3",
+  "version": "26.3-snapshot-1",
+  "channel": "snapshot",
+  "displayName": "MeowLauncher Max · 26.3-snapshot-1",
+  "snapshot": "26.3-snapshot-1",
+  "codename": "Dolphin",
+  "builtAt": "",
+  "electron": "31.7.5",
+  "notes": "官版外壳、自有账号登录/注册/找回开发快照；实际游戏准入尚未验收，不作为正式玩家发行。",
+  "productName": "MeowLauncher Max",
+  "edition": "max",
+  "website": "https://mrad.meowopia.com"
+}

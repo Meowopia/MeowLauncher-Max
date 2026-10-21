@@ -1,0 +1,9 @@
+{
+  "name": "meowlauncher-max",
+  "productName": "MeowLauncher Max",
+  "version": "26.3.0-snapshot-1",
+  "private": true,
+  "type": "module",
+  "main": "main/index.mjs",
+  "author": "zkonikishi"
+}
