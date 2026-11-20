@@ -1,0 +1,5 @@
+const field = id => document.getElementById(id);
+window.meow.settings.read().then(config => { for (const key of ['accountBase','clientExe','resourceDirectory']) field(key).value = config[key]; });
+window.meow.plugins().then(plugins => { for (const plugin of plugins) { const row = document.createElement('tr'); for (const value of [({main:'主界面','thin-client':'极速客户端',pet:'桌宠'})[plugin.type] ?? plugin.type,plugin.version,plugin.status]) { const cell=document.createElement('td'); cell.textContent=String(value);row.append(cell); } field('plugins').append(row); } });
+field('pick').onclick = async () => { const result = await window.meow.settings.pickClient(); if(result) field('clientExe').value = result; };
+field('settings').onsubmit = async event => { event.preventDefault(); try { await window.meow.settings.save(Object.fromEntries(['accountBase','clientExe','resourceDirectory'].map(key=>[key,field(key).value])));field('message').textContent='设置已保存。'; } catch { field('message').textContent='保存失败，请检查 HTTPS 地址和本机目录，并先退出账号。'; } };

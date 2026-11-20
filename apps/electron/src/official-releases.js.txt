@@ -1,0 +1,26 @@
+let meowReleaseDialogOpen=false;
+window.meowOpenReleaseDialog=openMeowReleaseDialog;
+function meowMenuItems(){return [
+  {label:'Mrad核心安装',icon:'repair',key:'mradInstall',onItemClick:()=>openMeowReleaseDialog('external')},
+  {label:'检查启动器更新',icon:'repair',key:'mradUpdate',onItemClick:()=>openMeowReleaseDialog('launcher')},
+  {label:'开始游戏准备',icon:'repair',key:'mradSetup',onItemClick:openMeowSetup},
+  {label:'导出诊断报告',icon:'repair',key:'mradDiagnostics',onItemClick:meowExportDiagnostics}
+];}
+async function openMeowReleaseDialog(component){
+  if(meowReleaseDialogOpen)return;meowReleaseDialogOpen=true;
+  try{await _e.info({title:component==='launcher'?'启动器更新':'Mrad核心安装',width:620,height:360,autoLink:false,content:s.jsx(MeowReleasePanel,{component}),extraProps:{footer:false}});}
+  finally{meowReleaseDialogOpen=false;}
+}
+function MeowReleasePanel({component}){
+  const [release,setRelease]=c.useState(null),[busy,setBusy]=c.useState(false),[status,setStatus]=c.useState('正在检查版本…');
+  const mounted=c.useRef(true),pending=c.useRef(false);
+  c.useEffect(()=>{if(!busy)return;const timer=setInterval(()=>{window.meowOO.updateStatus().then(value=>{if(!mounted.current||!pending.current)return;const labels={download:'正在下载',verify:'正在校验',install:'正在安装'};if(labels[value.phase])setStatus(labels[value.phase]+(value.total?' '+Math.round(100*value.received/value.total)+'%':''));}).catch(()=>{});},500);return()=>clearInterval(timer);},[busy]);
+  const check=async()=>{if(pending.current)return;pending.current=true;setBusy(true);try{const r=await window.meowOO.releaseCheck(component);if(!mounted.current)return;setRelease(r);setStatus(r.message||(!r.ok?'检查失败。':component==='launcher'?(r.hasUpdate?'发现新版本 '+r.version:'当前已是最新版本 '+r.currentVersion):'可安装版本 '+r.version+(r.development?'（开发快照，游戏连接尚待适配）':'')));}catch{if(mounted.current)setStatus('无法连接更新服务，请稍后重试。');}finally{pending.current=false;if(mounted.current)setBusy(false);}};
+  c.useEffect(()=>{mounted.current=true;check();return()=>{mounted.current=false;};},[]);
+  const install=async()=>{if(pending.current||!release?.downloadUrl)return;pending.current=true;setBusy(true);setStatus('正在下载、校验并准备安装…');try{const r=await window.meowOO[component==='external'?'installExternal':'releaseDownload']();if(mounted.current)setStatus(r.message||(r.ok?'安装完成。':'操作失败。'));}catch{if(mounted.current)setStatus('操作失败，请稍后重试。');}finally{pending.current=false;if(mounted.current)setBusy(false);}};
+  return s.jsxs('div',{style:{width:500,maxWidth:'100%',textAlign:'center',whiteSpace:'normal'},children:[
+    s.jsx('p',{style:{fontSize:16,color:'#bfbfbf',lineHeight:'26px',marginBottom:18},children:component==='launcher'?'检查启动器新版本。':'安装并校验 Mrad Core；开发快照不代表已通过游戏登录验收。'}),
+    s.jsx('p',{role:'status','aria-live':'polite',style:{fontSize:16,lineHeight:'25px',minHeight:65,marginBottom:20},children:status}),
+    s.jsxs('div',{style:{display:'flex',justifyContent:'center',gap:24},children:[s.jsx(tt,{type:'primary',width:190,height:44,disabled:busy||!release?.downloadUrl||(component==='launcher'&&!release.hasUpdate),onClick:install,children:component==='external'?'安装':'下载并安装'}),s.jsx(tt,{type:'secondary',width:190,height:44,disabled:busy&&component==='external',onClick:busy?()=>window.meowOO.updateCancel():check,children:busy?'暂停下载':'重新检查'})]})
+  ]});
+}

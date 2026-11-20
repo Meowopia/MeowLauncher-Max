@@ -1,0 +1,79 @@
+const meowGameUpdateCss=`
+.mrad-game-update{box-sizing:border-box;width:330px;max-width:100%;padding:12px 14px;border:1px solid #5b626e;border-radius:15px;background:#171b24;color:#f4f6fa;font-size:13px;line-height:1.4}
+.mrad-game-update__top,.mrad-game-update__bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mrad-game-update__top{margin-bottom:8px}
+.mrad-game-update__title{font-size:15px;font-weight:700;color:#f4f6fa}
+.mrad-game-update__version{margin-inline-start:8px;color:#c6cdd8;overflow-wrap:anywhere}
+.mrad-game-update__bottom{margin-top:8px;min-height:29px}
+.mrad-game-update__state{color:#c6cdd8;min-width:0}
+.mrad-game-update__state[data-failed=true]{color:#ffc3af}
+.mrad-game-update__metrics{color:#c6cdd8;font-variant-numeric:tabular-nums}
+.mrad-game-update__progress{display:block;width:100%;height:6px;border:0;border-radius:6px;overflow:hidden;background:#3a424f;accent-color:#a5daff}
+.mrad-game-update__progress::-webkit-progress-bar{background:#3a424f}
+.mrad-game-update__progress::-webkit-progress-value{background:#a5daff}
+.mrad-game-update__action{flex:none;border:1px solid #8298ab;border-radius:7px;background:#203447;color:#f4f6fa;padding:4px 10px;font:inherit;cursor:pointer}
+.mrad-game-update__action:hover:not(:disabled){background:#2e4a63}
+.mrad-game-update__action:focus-visible{outline:2px solid #a5daff;outline-offset:2px}
+.mrad-game-update__action:disabled{opacity:.64;cursor:default}
+`;
+
+function meowGameUpdateView(status,progress){
+  const failed=status===D.UpdateFailed;
+  const downloading=status===D.Updating&&progress?.installStage===Oe.SourceDownloading;
+  const phaseLabels=new Map([
+    [Oe.DetectingResource,'正在检查游戏文件'],
+    [Oe.SourceDownloading,'正在下载更新'],
+    [Oe.SourceExtracting,'正在解压更新'],
+    [Oe.Md5Checking,'正在校验游戏文件'],
+    [Oe.MergeFile,'正在合并游戏文件']
+  ]);
+  let label,action;
+  switch(status){
+    case D.NeedUpdate: label='有可用更新';action='开始更新';break;
+    case D.UpdatePaused: label='更新已暂停';action='继续更新';break;
+    case D.UpdateFailed: label='更新未完成';action='重试更新';break;
+    case D.Updating:
+      label=phaseLabels.get(progress?.installStage)||'正在准备更新';
+      if(downloading)action='暂停下载';
+      break;
+  }
+  const raw=progress?.totalPercent;
+  const percent=status!==D.NeedUpdate&&Number.isFinite(raw)?Math.max(0,Math.min(100,Math.floor(raw))):undefined;
+  const metrics=[];
+  if(downloading&&Number.isFinite(progress.downloadSpeed)&&progress.downloadSpeed>0)metrics.push(es(progress.downloadSpeed));
+  if(downloading&&Number.isFinite(progress.leftTime)&&progress.leftTime>0)metrics.push('剩余 '+ts(progress.leftTime));
+  return {failed,label,action,percent,metrics:metrics.join(' · ')};
+}
+
+function MeowGameUpdateCard({status,progress,iconEnd,disabled,waiting,onAction}){
+  const view=meowGameUpdateView(status,progress);
+  const [working,setWorking]=c.useState(false);
+  const [actionError,setActionError]=c.useState(false);
+  const pending=c.useRef(false);
+  const act=async()=>{
+    if(pending.current||disabled||waiting)return;
+    pending.current=true;
+    setWorking(true);
+    setActionError(false);
+    try{await onAction();}catch{setActionError(true);}finally{pending.current=false;setWorking(false);}
+  };
+  const progressVisible=view.percent!==undefined||status===D.Updating;
+  return s.jsxs('section',{className:'mrad-game-update','aria-label':'Mrad Max 游戏更新',children:[
+    s.jsx('style',{children:meowGameUpdateCss}),
+    s.jsxs('div',{className:'mrad-game-update__top',children:[
+      s.jsxs('div',{children:[
+        s.jsx('strong',{className:'mrad-game-update__title',children:'Mrad Max 更新'}),
+        progress?.newVersion&&s.jsx('span',{className:'mrad-game-update__version',children:progress.newVersion})
+      ]}),
+      iconEnd
+    ]}),
+    progressVisible&&s.jsx('progress',{className:'mrad-game-update__progress',max:100,value:view.percent,'aria-label':'游戏更新进度'}),
+    s.jsxs('div',{className:'mrad-game-update__bottom',children:[
+      s.jsxs('div',{children:[
+        s.jsx('div',{className:'mrad-game-update__state','data-failed':view.failed,role:'status',children:waiting||working?'正在处理…':actionError?'操作失败，请重试':view.label}),
+        (view.percent!==undefined||view.metrics)&&s.jsx('div',{className:'mrad-game-update__metrics',children:[view.percent===undefined?'':view.percent+'%',view.percent!==undefined&&view.metrics?' · ':'',view.metrics]})
+      ]}),
+      view.action&&s.jsx('button',{className:'mrad-game-update__action',type:'button',disabled:!!(disabled||waiting||working),onClick:act,children:view.action})
+    ]})
+  ]});
+}

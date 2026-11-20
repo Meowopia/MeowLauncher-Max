@@ -1,0 +1,4 @@
+function meowDownloadEntryVisible(game,installPermission){
+  // The product presents one formal edition backed by the official test-12 CDN.
+  return game.identify?.gameId===320817738 && game.identify.channelId===1882944631;
+}

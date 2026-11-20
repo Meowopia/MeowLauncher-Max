@@ -1,0 +1,52 @@
+let meowServerSettingsOpen=false;
+async function openMeowServerSettings(){
+ if(meowServerSettingsOpen)return;meowServerSettingsOpen=true;
+ try{await _e.info({title:'服务器状态',width:900,height:740,autoLink:false,content:s.jsx(MeowServerSettingsForm,{}),extraProps:{footer:false}});}finally{meowServerSettingsOpen=false;}
+}
+function MeowServerSettingsForm(){
+ const [view,setView]=c.useState({status:'read',config:null,revision:'',fetchedAt:0,source:'',message:'正在获取 GM 区服目录…'});
+ const [busy,setBusy]=c.useState('');
+ const mounted=c.useRef(true),pending=c.useRef(false);
+ const load=async()=>{
+  if(pending.current)return;
+  pending.current=true;setBusy('read');
+  try{
+   const result=await window.meowOO.serverRead();
+   if(!mounted.current)return;
+   if(result?.ok&&result.config)setView({status:'ready',config:result.config,revision:result.revision??'',fetchedAt:result.fetchedAt??0,source:result.source??'',message:''});
+   else setView(previous=>({...previous,status:previous.config?'stale':'error',revision:result?.revision??previous.revision,fetchedAt:result?.fetchedAt??previous.fetchedAt,source:result?.source??previous.source,message:result?.message??'无法获取 GM 区服目录，请稍后刷新。'}));
+  }catch{if(mounted.current)setView(previous=>({...previous,status:previous.config?'stale':'error',message:'无法获取 GM 区服目录，请稍后刷新。'}));}
+  finally{pending.current=false;if(mounted.current)setBusy('');}
+ };
+ c.useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;};},[]);
+ const check=async server=>{
+  if(pending.current||busy)return;
+  pending.current=true;setBusy('check-'+server.id);
+  try{const result=await window.meowOO.serverCheck({serverId:server.id});if(mounted.current)setView(previous=>({...previous,status:previous.status,message:server.name+'：'+(result?.message??'连接检查失败。')+(result?.ok?' '+result.elapsedMs+' ms。':'')}));}
+  catch{if(mounted.current)setView(previous=>({...previous,message:'连接检查失败，请稍后重试。'}));}
+  finally{pending.current=false;if(mounted.current)setBusy('');}
+ };
+ const servers=view.config?.regions??[];
+ const sourceLabel=view.source==='seed'?'内置目录':view.source==='gm'?'GM 目录':'';
+ const revision=view.revision?((sourceLabel?sourceLabel+' · ':'')+'目录版本 '+view.revision):'';
+ const updated=view.fetchedAt?('更新于 '+new Date(view.fetchedAt).toLocaleString()):'';
+ return s.jsxs('div',{style:{width:780,maxWidth:'100%',textAlign:'left',whiteSpace:'normal'},children:[
+  s.jsx('p',{style:{fontSize:14,color:'#bfbfbf',lineHeight:'22px',marginBottom:10},children:'区服由 GM 统一管理，玩家只能选择大区和服务器并检查连接；地址和端口不可在本地修改。'}),
+  s.jsx('p',{style:{fontSize:12,lineHeight:'18px',color:'#ffffff60',marginBottom:14},children:[revision,updated].filter(Boolean).join(' · ')||'尚未获取目录'}),
+  view.status==='stale'?s.jsx('p',{role:'status',style:{fontSize:14,lineHeight:'22px',color:'#f0a35e',marginBottom:10},children:'当前显示的是上次成功获取的目录；连接检查和开始游戏会被拒绝，请刷新目录。'}):null,
+  s.jsx('div',{style:{maxHeight:430,overflowY:'auto',paddingRight:12},children:servers.map(region=>s.jsxs('section',{style:{padding:'16px 0',borderTop:'1px solid #ffffff20'},children:[
+   s.jsx('strong',{style:{fontSize:17,color:'#ddd'},children:region.name}),
+   ...region.servers.map(server=>s.jsxs('div',{style:{display:'grid',gridTemplateColumns:'1fr 130px 120px',gap:16,alignItems:'center',marginTop:14},children:[
+    s.jsx('span',{style:{fontSize:15,color:'#ddd'},children:server.name}),
+    s.jsx('span',{style:{fontSize:14,color:'#bfbfbf'},children:server.host&&server.port&&server.enabled!==false?'已配置':'维护中'}),
+    s.jsx(tt,{type:'secondary',width:120,height:40,fontSize:14,disabled:!!busy||!server.host||!server.port||server.enabled===false,onClick:()=>check(server),children:'检查连接'})
+   ]},server.id))
+  ]},region.id))}),
+  s.jsxs('div',{style:{display:'flex',justifyContent:'center',gap:20,marginTop:20},children:[
+   s.jsx(tt,{type:'secondary',width:150,height:40,fontSize:14,disabled:!!busy,onClick:load,children:'刷新目录'}),
+   s.jsx('span',{style:{fontSize:13,lineHeight:'40px',color:'#ffffff60'},children:busy==='read'?'正在获取…':''})
+  ]}),
+  s.jsx('p',{role:'status','aria-live':'polite',style:{fontSize:14,lineHeight:'22px',minHeight:44,marginTop:12,color:view.status==='error'?'#f18087':view.status==='stale'?'#f0a35e':'#bfbfbf'},children:view.message}),
+  s.jsx('p',{style:{fontSize:12,lineHeight:'18px',color:'#ffffff60',textAlign:'center'},children:'连接检查会核对服务和区服身份，游戏授权状态会单独显示。'})
+ ]});
+}

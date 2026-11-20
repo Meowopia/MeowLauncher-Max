@@ -1,11 +1,7 @@
-# MeowLauncher Max / Electron historical source
+# MeowLauncher Max
 
-Author: zkonikishi. Private archive: Meowopia/MeowLauncher-Max, Electron branch.
+当前维护的 Electron 启动器接替旧 MeowLauncher Electron。产品原名 Mrad Launcher。构建入口在 [apps/electron](apps/electron/README.md)。
 
-This implementation is retired from active local development. Tauri is the retained development line. This snapshot preserves the custom account/admission modules, tests, build adapters and the earlier desktop prototype; it is not a new stable or playable release.
+旧实现保留在本分支历史提交 b7e5e5a944f583d6dedfde657e8b84cb522a8ada。Tauri 继续使用独立分支。
 
-The historical build adapters refer to the separately archived Beta Electron shell. Restore that source at its recorded revision, provide legally available assets and install its declared dependencies when researching this snapshot. No game artwork, fonts, video, Chromium/Electron runtime, client, PVF, credentials, player data, private logs or compiled EXE is uploaded with this update.
-
-The current v2 native carrier/readiness integration and actual gameplay acceptance remain incomplete. The 115US client heap-corruption investigation is not solved by this source archive. Do not publish the candidate as a verified stable game launcher.
-
-Earlier repository history, notices and attribution remain in place. This archive does not grant redistribution rights to third-party game or launcher resources.
+此分支提供构建源码和项目自有图标。游戏文件、第三方运行资源、安装包、账号数据和日志由本机管理。

@@ -1,0 +1,30 @@
+() => {
+  const [identifier, setIdentifier] = c.useState('');
+  const [password, setPassword] = c.useState('');
+  const [busy, setBusy] = c.useState(false);
+  const [message, setMessage] = c.useState('');
+  const submit = async event => {
+    event.preventDefault(); if (busy) return;
+    setBusy(true); setMessage('');
+    try {
+      const result = await window.meow.account.login({identifier, password});
+      setPassword('');
+      if (!result.ok) setMessage(result.error.message);
+    } catch { setPassword(''); setMessage('登录连接失败，请重试。'); }
+    finally { setBusy(false); }
+  };
+  return s.jsx('div', {className: be.login, children: s.jsxs('div', {className: be.loginWrapperContent, children: [
+    s.jsx('div', {className: be.loginMain}),
+    s.jsx('div', {className: be.loginSidebar, children: s.jsxs('form', {onSubmit: submit, className: 'meow-login', children: [
+      s.jsx('span', {className:'meow-eyebrow',children:'MEOWLAUNCHER MAX'}),
+      s.jsx('h1', {children:'欢迎回来'}),
+      s.jsx('p', {children:'使用 Meow 邮箱或 OO 账号登录'}),
+      s.jsxs('label', {children:['邮箱 / OO', s.jsx('input', {name:'identifier', autoComplete:'username', value:identifier, onChange:e=>setIdentifier(e.target.value), required:true, maxLength:254, placeholder:'请输入邮箱或 OO'})]}),
+      s.jsxs('label', {children:['密码', s.jsx('input', {name:'password', type:'password', autoComplete:'current-password', value:password, onChange:e=>setPassword(e.target.value), required:true, minLength:8, maxLength:128, placeholder:'请输入密码'})]}),
+      s.jsx('p', {className:'meow-error', role:'alert', children:message}),
+      s.jsx('button', {type:'submit', disabled:busy, children:busy?'正在登录…':'登录'}),
+      s.jsx('button', {type:'button', className:'meow-link', onClick:()=>window.meow.openRegistration(), children:'注册 Meow 账号'}),
+      s.jsx('button', {type:'button', className:'meow-link', onClick:()=>window.meow.openSettings(), children:'连接设置与官方插件'})
+    ]})})
+  ]})});
+}

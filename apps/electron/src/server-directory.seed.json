@@ -1,0 +1,35 @@
+{
+  "protocol": "mrad-server-directory-v1",
+  "schemaVersion": 1,
+  "revision": "seed-20261120-1",
+  "issuedAt": "2026-11-20T08:48:38.000Z",
+  "regions": [
+    {
+      "id": 1,
+      "name": "喵拉德",
+      "servers": [
+        {
+          "id": 1,
+          "name": "格兰之森",
+          "host": "",
+          "port": null,
+          "enabled": false
+        },
+        {
+          "id": 5,
+          "name": "西海岸",
+          "host": "127.0.0.1",
+          "port": 7000,
+          "enabled": true
+        },
+        {
+          "id": 6,
+          "name": "天空之城",
+          "host": "1.15.41.30",
+          "port": 7000,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "product": "MeowLauncher Max Electron",
+  "status": "original-adaptation-built-awaiting-real-account-acceptance",
+  "correctionDate": "2026-11-12",
+  "correction": "The previous candidate reused official renderer assets but replaced the main process and redesigned the login component. It does not satisfy the requested direct official adaptation. Keep it as reference only. Preserve official entry/bootstrap/window/plugin lifecycle and original login layout in the new implementation.",
+  "activeBaseline": "vendor/official-direct-1.0.0.36",
+  "decisionDate": "2026-11-11",
+  "strategy": "Adapt official 1.0.0.36 including its micro-app scripts; do not restore the historical Beta shell",
+  "officialSource": "E:/Game/Tencent Game/DNF/1.0.0.36",
+  "referenceImport": "vendor/official-1.0.0.36-intake",
+  "workingCopy": "vendor/official-direct-1.0.0.36",
+  "sourceAsarSha256": "eb70bf32df5c8e53d7b3b07b279548ad5976a62e1ff0946796ec034dddc26a99",
+  "historicalReview": {
+    "electronCommit": "b7e5e5a944f583d6dedfde657e8b84cb522a8ada",
+    "build": "https://github.com/Meowopia/MeowLauncher-Max/blob/b7e5e5a944f583d6dedfde657e8b84cb522a8ada/tools/build-official.ps1",
+    "finding": "Build repackages Beta/src + Beta/ui + Max/apps/official, not Tencent main-process implementation",
+    "tencentReferenceVersion": "1.0.0.34",
+    "tencentReferenceRunnable": false
+  },
+  "implemented": [
+    "Official main entry, bootstrap, windows and original CSS preserved",
+    "OO and email tabs share original password form; WeChat QR removed from login component",
+    "OO account base https://oo.meowopia.com",
+    "Main-process safeStorage credential persistence and opt-in automatic login",
+    "Forgot password https://oo.meowopia.com/reset",
+    "Official updater downloads disabled; conflicting app.asar quarantined",
+    "IPC accepts original BrowserWindow main frame; concrete login error messages",
+    "Local Meow repair snapshot: 2139 application/resource files",
+    "Registration before password reset, centered below login",
+    "Original in-app modal and input/button components for server IP/port settings; persistent configuration and TCP connection check",
+    "Feedback opens https://mrad.meowopia.com/feedback/"
+  ],
+  "officialPlugins": {
+    "main": "Bundled renderer imported",
+    "thin-client": "Version 24, 73 files imported; SDK rebased; host adaptation pending",
+    "pet": "Version 15 declared but not installed; no payload imported"
+  },
+  "nativeLayout": "ASAR declares script/game, while installed runtime uses app.asar.unpacked/game. Missing ASAR paths are recorded, not substituted or claimed absent from the whole installation.",
+  "integrationPoints": {
+    "entry": "app/dist/main/index.js",
+    "main": "app/dist/main/index-BxlxQYaF.js",
+    "preload": "app/dist/main/preload/preload.mjs",
+    "startGameIpc": "game:start",
+    "bootstrap": "AppBootstrap.launch: prepareCurGame, updater preCheck, updateMainApp, module initialization, main window"
+  },
+  "verification": {
+    "nodeTestsPassed": 15,
+    "originalCssVerified": 28,
+    "officialInstallationModified": false,
+    "executable": "vendor/official-delivery/1.0.0.36/MeowLauncher Max Electron.exe",
+    "startupVerified": true,
+    "preloadRestoreVerified": true,
+    "processResponding": true,
+    "verificationProcessId": 26312,
+    "log": "vendor/official-delivery/AppData/logs/2026-11-12.Oneup.main.26312.log",
+    "accountLoginVerified": false,
+    "automaticLoginLiveVerified": false,
+    "gameLaunchVerified": false,
+    "readyForPlayers": false,
+    "serverConnectionTest": "Temporary loopback listener accepted; closed port reported refused",
+    "serverSettingsUI": "Desktop verified: original modal, original inputs/buttons, save success, TCP refusal rendered"
+  },
+  "nextRequired": [
+    "Real OO and email account login acceptance",
+    "Live Windows encrypted persistence/restart acceptance",
+    "Game admission integration with external-client owner"
+  ],
+  "historicalPrototype": {
+    "implemented": [
+      "ASAR extraction with bounds, path and SHA256 checks",
+      "Official renderer, main scripts and installed micro-app preservation",
+      "Independent working copy verified against reference hashes",
+      "Meow application package identity",
+      "Thin-client SDK rebased from official absolute path to local relative import",
+      "Original 36 renderer login component patched in place to email/OO",
+      "Isolated Electron bootstrap, profile, IPC sender validation and renderer session",
+      "Native HTTPS identity login/session/logout with public-only display DTOs",
+      "Settings persistence and official plugin inventory window",
+      "Original content service redirected to local Meow content; official service worker disabled",
+      "Desktop candidate built and verified twice"
+    ],
+    "verification": {
+      "nodeTestsPassed": 9,
+      "importedFilesVerified": 1797,
+      "officialInstallationModified": false,
+      "guiRun": true,
+      "desktopSmokePassed": 2,
+      "rendererStartupErrors": 0,
+      "unsupportedStartupCalls": 0,
+      "executable": "vendor/runtime/MeowLauncher Max Electron.exe",
+      "loginScreenshot": "vendor/smoke-profile/main.png",
+      "settingsScreenshot": "vendor/smoke-profile/settings.png",
+      "pluginExecuted": false,
+      "accountLoginVerified": false,
+      "identityConnectivity": {
+        "route": "https://mrad.meowopia.com/max/api/identity/v1/session",
+        "credentialsSent": false,
+        "result": "timeout",
+        "httpStatusObserved": false
+      },
+      "gameLaunchVerified": false,
+      "readyForPlayers": false
+    }
+  }
+}

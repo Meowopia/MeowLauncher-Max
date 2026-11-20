@@ -1,0 +1,29 @@
+let meowSetupOpen=false;
+async function openMeowSetup(){
+  if(meowSetupOpen)return;meowSetupOpen=true;
+  try{await _e.info({title:'准备开始游戏',width:700,height:470,autoLink:false,content:s.jsx(MeowSetupPanel,{}),extraProps:{footer:false}});}finally{meowSetupOpen=false;}
+}
+function MeowSetupPanel(){
+  const [state,setState]=c.useState({}),[message,setMessage]=c.useState('正在检查安装…'),[busy,setBusy]=c.useState(false);
+  const refresh=async()=>{try{const r=await window.meowOO.setupStatus();setState(r);setMessage(r.resourcesReady&&r.coreReady?'资源和核心已安装，请手动选择区服后开始游戏。':'请按顺序完成下列准备。');}catch{setMessage('读取安装状态失败。');}};
+  c.useEffect(()=>{refresh();},[]);
+  const locate=async()=>{setBusy(true);try{const r=await window.meowOO.locateGame();if(r.ok)await refresh();else setMessage(r.message);}finally{setBusy(false);}};
+  const action=(label,click)=>s.jsx(tt,{type:'secondary',width:170,height:38,disabled:busy,onClick:click,children:label});
+  return s.jsxs('div',{style:{width:570,lineHeight:'28px',whiteSpace:'normal'},children:[
+    s.jsx('p',{role:'status',children:message}),
+    s.jsx('p',{children:'1. 正式版资源 '+(state.resourcesReady?'✓ 已找到':'— 未找到')+'；未下载时，关闭此窗口，在主界面选择「下载游戏」。'}),
+    action('定位已安装游戏',locate),
+    s.jsx('p',{style:{marginTop:15},children:'2. Mrad Core '+(state.coreReady?'✓ 校验通过':'— 尚未安装或校验失败')}),
+    action('安装 / 更新核心',()=>openMeowReleaseDialog('external')),
+    s.jsx('p',{style:{marginTop:15},children:'3. 设置大区 IP 和服务器端口，检查连接；首次开始游戏时手动选择区服。'}),
+    s.jsxs('div',{style:{display:'flex',gap:16},children:[action('服务器状态',openMeowServerSettings),action('重新检查',refresh)]})
+  ]});
+}
+async function meowExportDiagnostics(){
+  try{const r=await window.meowOO.exportDiagnostics();await _e.info({title:'诊断报告',content:r.message});}catch{await _e.info({title:'诊断报告',content:'导出失败，请检查保存位置。'});}
+}
+async function meowRollback(){
+  const choices=await window.meowOO.rollbackList();
+  if(!choices.length){await _e.info({title:'恢复旧版本',content:'没有经过校验的旧版本可恢复。'});return;}
+  await _e.info({title:'恢复旧版本',width:580,height:330,extraProps:{footer:false},content:s.jsxs('div',{style:{display:'grid',gap:14},children:choices.map(value=>s.jsx(tt,{type:'secondary',width:360,height:40,onClick:async()=>{const r=await window.meowOO.rollback(value.version);if(!r.ok)await _e.info({title:'恢复失败',content:r.message});},children:'切换到 '+value.version},value.version))})});
+}
